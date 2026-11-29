@@ -112,10 +112,10 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
       <button class="btn teal" id="btnPlane" type="button">لعب نمط الطيّارة</button>
     </div>
     <div class="mode-card">
-      <span class="icon">◆</span>
-      <h2>مغامرة المنصّات</h2>
-      <p>اركض واقفز لتضرب من الأسفل الصندوق الذي يحمل الإجابة الصحيحة. اجمع القطع، واحرص على حيواتك.</p>
-      <button class="btn" id="btnMario" type="button">لعب نمط المنصّات</button>
+      <span class="icon">🎈</span>
+      <h2>إطلاق البالونات</h2>
+      <p>اضغط على البالون الذي يحمل حرف الإجابة الصحيحة، أو وجّه المدفع في الأسفل ثم أطلق. البالون الخطأ يخصم حياة.</p>
+      <button class="btn" id="btnBalloons" type="button">لعب نمط البالونات</button>
     </div>
     <button class="btn ghost" id="btnBackMenu" type="button">رجوع</button>
   </div>
@@ -127,7 +127,7 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
     <ul>
       <li>لكل سؤال أربعة خيارات <bdi dir="ltr">A B C D</bdi>. اقرأ السؤال والخيارات أعلى الشاشة.</li>
       <li><strong>الطيّارة:</strong> اسحب الشاشة أو استخدم الأسهم، ثم اضغط «أطلق» لتصيب حرف الإجابة الصحيحة.</li>
-      <li><strong>المنصّات:</strong> تحرّك بزرّي اليمين واليسار، واقفز لتضرب الصندوق الصحيح من الأسفل.</li>
+      <li><strong>البالونات:</strong> اضغط مباشرة على البالون الصحيح، أو حرّك المدفع بالأسهم ثم اضغط «أطلق».</li>
       <li>الإجابة الصحيحة تضيف نقاطًا، والخاطئة تخصم حياة (ثلاث حيوات).</li>
       <li>بعد كل إجابة صحيحة يظهر شرح مختصر من الكتاب، ثم السؤال التالي.</li>
       <li>المرحلة 3 هي أسئلة المقالي نفسها، حُوّلت إلى اختيار من متعدد.</li>
@@ -206,7 +206,7 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   let keys = { l:false, r:false, act:false };
   let lastFire = 0, t0 = 0, elapsed = 0;
   let plane, bullets, targets, parts, stars;
-  let hero, blocks, coins, groundY;
+  let balloons, darts, cannon;
   let dragPlane = false;
 
   /* ---------- audio ---------- */
@@ -241,6 +241,7 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     else if (kind === "bad") { beep(180, 0.25, "sawtooth", 0.07); }
     else if (kind === "coin") beep(980, 0.1, "square", 0.05);
     else if (kind === "boom") beep(90, 0.2, "sawtooth", 0.08);
+    else if (kind === "pop") { beep(640, 0.05, "square", 0.07); beep(240, 0.12, "triangle", 0.06, 0.04); }
   }
   function syncMute(){
     const lab = muted ? "الصوت: إيقاف" : "الصوت: تشغيل";
@@ -268,16 +269,15 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
       plane.x = Math.max(28, Math.min(W - 28, plane.x));
       plane.y = H - 36;
     }
-    if (mode === "mario" && hero) {
-      groundY = H - 28;
-      if (hero.on) hero.y = groundY - hero.h;
-      else hero.y = Math.min(hero.y, groundY - hero.h);
-      hero.x = Math.max(14, Math.min(W - 14, hero.x));
-      if (blocks) {
-        const gap = W / 5;
-        blocks.forEach(function(bl, i){ bl.x = gap * (i + 1); bl.y = Math.max(70, groundY - 118); });
+    if (mode === "balloon" && cannon) {
+      cannon.x = W / 2;
+      cannon.y = H - 22;
+      if (balloons) {
+        balloons.forEach(function(b){
+          b.x = Math.max(b.r + 8, Math.min(W - b.r - 8, b.x));
+          if (b.y > H - 70) b.y = H - 70;
+        });
       }
-      if (coins) coins.forEach(function(c){ c.y = groundY - 58; });
     }
   }
   function resize(){
@@ -318,7 +318,7 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
       d.innerHTML = '<span class="let">' + k + "</span><span>" + t + "</span>";
       grid.appendChild(d);
     });
-    $("btnAct").textContent = mode === "plane" ? "أطلق" : "قفز";
+    $("btnAct").textContent = "أطلق";
   }
 
   function toast(msg){
@@ -350,7 +350,7 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   function setupLevel(){
     parts = [];
     if (mode === "plane") setupPlane();
-    else setupMario();
+    else setupBalloons();
   }
 
   function endGame(win){
@@ -496,6 +496,17 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     }
     stepParts(dt);
   }
+
+  function roundRect(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
   function drawPlaneScene(){
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, "#071525"); g.addColorStop(1, "#0d3b4a");
@@ -543,156 +554,207 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     ctx.restore();
   }
 
-  /* ---------- PLATFORMER ---------- */
-  function setupMario(){
-    groundY = H - 28;
-    hero = { x: 36, y: groundY - 28, w: 22, h: 28, vx: 0, vy: 0, on: true, walk: 0, face: 1 };
-    const q = QUESTIONS[qi];
-    const gap = W / 5;
-    blocks = q.ch.map((c, i) => ({
-      k: c[0],
-      x: gap * (i + 1),
-      y: Math.max(70, groundY - 118),
-      w: 40, h: 32,
-      hit: 0, bump: 0
-    }));
-    coins = [];
-    for (let i = 0; i < 4; i++) {
-      coins.push({ x: W * (0.2 + i * 0.2), y: groundY - 58, r: 7, got: false, ph: i });
-    }
+  /* ---------- BALLOONS ---------- */
+  const BALL_COLORS = ["#e85d4c", "#14b8a6", "#f4c95d", "#7c6bf5"];
+  function setupBalloons(){
+    darts = [];
+    cannon = { x: W / 2, y: H - 22, ang: -Math.PI / 2 };
+    const lanes = [0.16, 0.39, 0.61, 0.84];
+    balloons = QUESTIONS[qi].ch.map(function(c, i){
+      return {
+        k: c[0],
+        x: W * lanes[i],
+        y: H * (0.55 - (i % 2) * 0.12),
+        r: 26,
+        color: BALL_COLORS[i],
+        ph: i * 1.3 + Math.random(),
+        vy: -22 - (i % 3) * 8,
+        dead: false,
+        pop: 0
+      };
+    });
   }
-  function updateMario(dt){
-    const acc = 900, maxv = 190, fric = 700, grav = 900, jump = 430;
-    if (keys.l) { hero.vx -= acc * dt; hero.face = -1; }
-    if (keys.r) { hero.vx += acc * dt; hero.face = 1; }
-    if (!keys.l && !keys.r) {
-      if (hero.vx > 0) hero.vx = Math.max(0, hero.vx - fric * dt);
-      if (hero.vx < 0) hero.vx = Math.min(0, hero.vx + fric * dt);
-    }
-    hero.vx = Math.max(-maxv, Math.min(maxv, hero.vx));
-    if (keys.act && hero.on) {
-      hero.vy = -jump; hero.on = false; keys.act = false; sfx("jump");
-    }
-    hero.vy += grav * dt;
-    hero.x += hero.vx * dt;
-    hero.y += hero.vy * dt;
-    hero.x = Math.max(14, Math.min(W - 14, hero.x));
-    if (hero.y >= groundY - hero.h) {
-      hero.y = groundY - hero.h; hero.vy = 0; hero.on = true;
-    }
-    hero.walk += Math.abs(hero.vx) * dt * 0.08;
+  function balloonFire(){
+    if (!cannon || !running) return;
+    const now = performance.now();
+    if (now - lastFire < 240) return;
+    lastFire = now;
+    const speed = 480;
+    const tip = 28;
+    darts.push({
+      x: cannon.x + Math.cos(cannon.ang) * tip,
+      y: cannon.y + Math.sin(cannon.ang) * tip,
+      vx: Math.cos(cannon.ang) * speed,
+      vy: Math.sin(cannon.ang) * speed
+    });
+    sfx("shot");
+  }
+  function popBalloon(b, ok){
+    if (b.dead) return;
+    b.dead = true;
+    b.pop = 0.35;
+    burst(b.x, b.y, ok ? "#f4c95d" : "#fb7185", ok ? 18 : 12);
+    burst(b.x, b.y, b.color, 10);
+    sfx("pop");
+    if (ok) onCorrect();
+    else onWrong();
+  }
+  function updateBalloons(dt){
+    if (!cannon) return;
+    const rot = 2.4;
+    if (keys.l) cannon.ang -= rot * dt;
+    if (keys.r) cannon.ang += rot * dt;
+    // keep aiming mostly upward
+    if (cannon.ang < -Math.PI + 0.15) cannon.ang = -Math.PI + 0.15;
+    if (cannon.ang > -0.15) cannon.ang = -0.15;
+    if (keys.act) balloonFire();
+
+    balloons.forEach(function(b){
+      if (b.dead) { b.pop -= dt; return; }
+      b.ph += dt;
+      b.y += b.vy * dt;
+      b.x += Math.sin(b.ph * 1.6) * 28 * dt;
+      if (b.y < 28) { b.y = H - 90; }
+      if (b.y > H - 70) { b.vy = -Math.abs(b.vy); }
+      if (b.y < H * 0.2 && b.vy > 0) { /* wrapped */ }
+      // after wrap from top they start rising again
+      if (b.y > H - 88) b.vy = -Math.abs(b.vy);
+      b.x = Math.max(b.r + 6, Math.min(W - b.r - 6, b.x));
+    });
+    balloons = balloons.filter(function(b){ return !b.dead || b.pop > 0; });
+
+    darts.forEach(function(d){ d.x += d.vx * dt; d.y += d.vy * dt; });
+    darts = darts.filter(function(d){ return d.y > -20 && d.y < H + 20 && d.x > -20 && d.x < W + 20; });
 
     const q = QUESTIONS[qi];
-    blocks.forEach((bl) => {
-      if (bl.bump > 0) bl.bump -= dt;
-      const hx = hero.x, hy = hero.y, hw = hero.w / 2, hh = hero.h;
-      const left = bl.x - bl.w / 2, right = bl.x + bl.w / 2, top = bl.y - bl.h / 2, bot = bl.y + bl.h / 2;
-      const overlapX = hx + hw > left && hx - hw < right;
-      const hitFromBelow = hero.vy < 0 && overlapX && hy <= bot && hy > top - 4 && (hy + 8) >= bot - 8;
-      if (hitFromBelow && bl.bump <= 0) {
-        hero.vy = 80;
-        bl.bump = 0.35;
-        if (bl.k === q.ans) {
-          burst(bl.x, bl.y, "#f4c95d", 16);
-          onCorrect();
-        } else {
-          burst(bl.x, bl.y, "#fb7185", 10);
-          onWrong();
+    for (const d of darts) {
+      for (const b of balloons) {
+        if (b.dead) continue;
+        if (Math.hypot(d.x - b.x, d.y - b.y) < b.r + 5) {
+          d.y = -99;
+          popBalloon(b, b.k === q.ans);
         }
       }
-    });
-    coins.forEach((c) => {
-      c.ph += dt * 4;
-      if (c.got) return;
-      if (Math.hypot(hero.x - c.x, hero.y + hero.h / 2 - c.y) < 18) {
-        c.got = true; score += 10; $("hudScore").textContent = String(score); sfx("coin");
-      }
-    });
+    }
     stepParts(dt);
   }
-  function drawMarioScene(){
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#7ec8e3"); g.addColorStop(0.7, "#cdeab8"); g.addColorStop(1, "#8fbf6a");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "rgba(255,255,255,.85)";
-    cloud(60, 36, 1); cloud(W * 0.7, 50, 1.2);
-    ctx.fillStyle = "#5a9a3a";
-    ctx.fillRect(0, groundY, W, H - groundY);
-    ctx.fillStyle = "#4a7c32";
-    for (let x = 0; x < W; x += 16) ctx.fillRect(x, groundY, 14, 6);
-
-    coins.forEach((c) => {
-      if (c.got) return;
-      ctx.save(); ctx.translate(c.x, c.y);
-      ctx.scale(0.6 + 0.4 * Math.abs(Math.cos(c.ph)), 1);
-      ctx.fillStyle = "#f4c95d";
-      ctx.beginPath(); ctx.ellipse(0, 0, 8, 8, 0, 0, 6.3); ctx.fill();
-      ctx.fillStyle = "#d4a017";
-      ctx.beginPath(); ctx.ellipse(0, 0, 4, 4, 0, 0, 6.3); ctx.fill();
-      ctx.restore();
-    });
-
-    blocks.forEach((bl) => {
-      const by = bl.y - (bl.bump > 0 ? 6 : 0);
-      ctx.fillStyle = "#c9842a";
-      roundRect(bl.x - bl.w / 2, by - bl.h / 2, bl.w, bl.h, 4);
-      ctx.fill();
-      ctx.strokeStyle = "#7a4a10"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "#fff6d8";
-      ctx.font = "bold 18px Tahoma,sans-serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(bl.k, bl.x, by + 1);
-    });
-
-    drawHero(hero.x, hero.y, hero);
-    drawParts();
-  }
-  function cloud(x, y, s){
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    ctx.beginPath();
-    ctx.arc(0, 0, 16, 0, 6.3); ctx.arc(18, 2, 14, 0, 6.3); ctx.arc(-16, 4, 12, 0, 6.3);
-    ctx.fill(); ctx.restore();
-  }
-  function drawHero(x, y, hro){
-    const leg = Math.sin(hro.walk * 8) * 5;
+  function drawBalloonBody(b){
+    if (b.dead && b.pop <= 0) return;
+    const s = b.dead ? Math.max(0.15, b.pop / 0.35) : 1;
     ctx.save();
-    ctx.translate(x, y + hro.h);
-    ctx.scale(hro.face, 1);
-    // shoes
-    ctx.fillStyle = "#1f3a5f";
-    ctx.fillRect(-9, -6 + Math.max(0, leg * 0.15), 8, 5);
-    ctx.fillRect(1, -6 - Math.max(0, leg * 0.15), 8, 5);
-    // legs
-    ctx.fillStyle = "#14324a";
-    ctx.fillRect(-7, -16, 6, 11); ctx.fillRect(1, -16, 6, 11);
+    ctx.translate(b.x, b.y);
+    ctx.scale(s, s);
+    // string
+    if (!b.dead) {
+      ctx.strokeStyle = "rgba(80,60,40,.7)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(0, 24);
+      ctx.quadraticCurveTo(6 * Math.sin(b.ph * 2), 40, 0, 56);
+      ctx.stroke();
+    }
     // body
-    ctx.fillStyle = "#0e8a86";
-    roundRect(-9, -28, 18, 14, 4); ctx.fill();
-    // head
-    ctx.fillStyle = "#f2c9a1";
-    ctx.beginPath(); ctx.arc(0, -36, 9, 0, 6.3); ctx.fill();
-    // cap
-    ctx.fillStyle = "#14324a";
-    ctx.fillRect(-9, -44, 18, 7);
-    ctx.beginPath(); ctx.arc(0, -42, 9, Math.PI, 0); ctx.fill();
-    ctx.fillStyle = "#f4c95d";
-    ctx.fillRect(-2, -41, 4, 3);
-    // eye
-    ctx.fillStyle = "#14324a";
-    ctx.beginPath(); ctx.arc(3, -36, 1.6, 0, 6.3); ctx.fill();
+    ctx.fillStyle = b.color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 22, 26, 0, 0, 6.3);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,.15)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    // knot
+    ctx.beginPath();
+    ctx.moveTo(-4, 24); ctx.lineTo(0, 30); ctx.lineTo(4, 24); ctx.closePath();
+    ctx.fill();
+    // shine
+    ctx.fillStyle = "rgba(255,255,255,.45)";
+    ctx.beginPath();
+    ctx.ellipse(-7, -8, 6, 9, -0.4, 0, 6.3);
+    ctx.fill();
+    // letter
+    ctx.fillStyle = "#16324a";
+    ctx.font = "bold 18px Tahoma,sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(b.k, 0, 1);
     ctx.restore();
   }
-  function roundRect(x, y, w, h, r){
+  function drawCannon(){
+    const c = cannon;
+    ctx.save();
+    // base
+    ctx.fillStyle = "#1e4a6a";
     ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+    ctx.ellipse(c.x, c.y + 8, 26, 12, 0, 0, 6.3);
+    ctx.fill();
+    ctx.fillStyle = "#14324a";
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, 14, 0, 6.3);
+    ctx.fill();
+    // barrel
+    ctx.translate(c.x, c.y);
+    ctx.rotate(c.ang);
+    ctx.fillStyle = "#0e8a86";
+    ctx.fillRect(0, -6, 30, 12);
+    ctx.fillStyle = "#f4c95d";
+    ctx.fillRect(26, -7, 6, 14);
+    ctx.restore();
+  }
+  function drawBalloonScene(){
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#8ecdef");
+    g.addColorStop(0.65, "#c5e9f7");
+    g.addColorStop(1, "#e8f6ea");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    // soft clouds
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    function cloud(x, y, s){
+      ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+      ctx.beginPath();
+      ctx.arc(0, 0, 16, 0, 6.3);
+      ctx.arc(18, 2, 14, 0, 6.3);
+      ctx.arc(-16, 4, 12, 0, 6.3);
+      ctx.fill(); ctx.restore();
+    }
+    cloud(50 + (elapsed * 6) % (W + 80) - 40, 36, 1);
+    cloud((elapsed * 4) % (W + 100) + 80, 70, 0.85);
+    balloons.forEach(drawBalloonBody);
+    // darts
+    darts.forEach(function(d){
+      ctx.save();
+      ctx.translate(d.x, d.y);
+      ctx.rotate(Math.atan2(d.vy, d.vx));
+      ctx.fillStyle = "#14324a";
+      ctx.beginPath();
+      ctx.moveTo(10, 0); ctx.lineTo(-8, 4); ctx.lineTo(-8, -4); ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#f4c95d";
+      ctx.fillRect(-10, -2, 6, 4);
+      ctx.restore();
+    });
+    if (cannon) drawCannon();
+    drawParts();
+  }
+  function canvasPos(e){
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
+  }
+  function balloonAt(x, y){
+    if (!balloons) return null;
+    for (let i = 0; i < balloons.length; i++) {
+      const b = balloons[i];
+      if (!b.dead && Math.hypot(b.x - x, b.y - y) <= b.r + 10) return b;
+    }
+    return null;
+  }
+  function aimCannonAt(x, y){
+    if (!cannon) return;
+    cannon.ang = Math.atan2(y - cannon.y, x - cannon.x);
+    if (cannon.ang < -Math.PI + 0.15) cannon.ang = -Math.PI + 0.15;
+    if (cannon.ang > -0.15) cannon.ang = -0.15;
   }
 
-  /* ---------- loop ---------- */
+/* ---------- loop ---------- */
   function frame(t){
     requestAnimationFrame(frame);
     const dt = Math.min(0.033, (t - t0) / 1000 || 0.016);
@@ -701,10 +763,10 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     if (running) {
       elapsed += dt;
       if (mode === "plane") updatePlane(dt);
-      else updateMario(dt);
+      else updateBalloons(dt);
     }
     if (mode === "plane" && plane) drawPlaneScene();
-    else if (mode === "mario" && hero) drawMarioScene();
+    else if (mode === "balloon" && cannon) drawBalloonScene();
   }
   requestAnimationFrame(frame);
 
@@ -714,7 +776,7 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
       e.preventDefault();
       keys[key] = true;
       el.classList.add("held");
-      if (alsoFire && mode === "plane" && running) fire();
+      if (alsoFire && running) { if (mode === "plane") fire(); else balloonFire(); }
       if (el.setPointerCapture && e.pointerId != null) {
         try { el.setPointerCapture(e.pointerId); } catch (err) {}
       }
@@ -735,7 +797,7 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyZ") {
       e.preventDefault();
       keys.act = true;
-      if (mode === "plane" && running) fire();
+      if (running) { if (mode === "plane") fire(); else balloonFire(); }
     }
   });
   window.addEventListener("keyup", (e) => {
@@ -745,12 +807,28 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   });
 
   cv.addEventListener("pointerdown", (e) => {
-    if (mode !== "plane" || !running) return;
-    dragPlane = true;
+    if (!running) return;
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
-    movePlane(e);
+    if (mode === "plane") {
+      dragPlane = true;
+      movePlane(e);
+      return;
+    }
+    if (mode === "balloon") {
+      const p = canvasPos(e);
+      aimCannonAt(p.x, p.y);
+      const hit = balloonAt(p.x, p.y);
+      if (hit) popBalloon(hit, hit.k === QUESTIONS[qi].ans);
+      else balloonFire();
+    }
   });
-  cv.addEventListener("pointermove", (e) => { if (dragPlane) movePlane(e); });
+  cv.addEventListener("pointermove", (e) => {
+    if (mode === "plane" && dragPlane) movePlane(e);
+    else if (mode === "balloon" && running && cannon) {
+      const p = canvasPos(e);
+      aimCannonAt(p.x, p.y);
+    }
+  });
   cv.addEventListener("pointerup", () => { dragPlane = false; });
   cv.addEventListener("pointercancel", () => { dragPlane = false; });
   function movePlane(e){
@@ -766,7 +844,7 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   $("btnHowBack").onclick = () => show("screen-menu");
   $("btnBackMenu").onclick = () => show("screen-menu");
   $("btnPlane").onclick = () => startGame("plane");
-  $("btnMario").onclick = () => startGame("mario");
+  $("btnBalloons").onclick = () => startGame("balloon");
   $("btnMuteMenu").onclick = toggleMute;
   $("btnMuteGame").onclick = toggleMute;
   $("btnNext").onclick = afterSol;
