@@ -43,10 +43,25 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
 .howto{width:min(460px,100%);text-align:right;background:rgba(0,0,0,.2);border-radius:16px;padding:14px 16px;line-height:1.75;font-size:15px}
 .howto li{margin:6px 0}
 .foot{margin-top:18px;font-size:12.5px;opacity:.8}
+.credit{font-size:14.5px;margin:2px 0 10px;color:var(--gold);font-weight:700;letter-spacing:.01em;text-shadow:0 1px 0 rgba(0,0,0,.25)}
 /* PLAY */
 #screen-play{background:#0b1c2c}
 .hud{display:flex;align-items:center;gap:6px;padding:calc(6px + var(--safe-t)) 8px 6px;
   background:linear-gradient(#14324a,#14324aee);font-weight:800;font-size:13px;z-index:5}
+.timer-row{display:flex;align-items:center;gap:8px;padding:4px 8px 6px;background:#0e2436;
+  direction:ltr;unicode-bidi:isolate;font-weight:800;font-size:13px;z-index:5}
+.timer-q,.timer-tot{font-variant-numeric:tabular-nums;font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+  color:var(--gold);min-width:4.6em;text-align:center;letter-spacing:.02em}
+.timer-tot{min-width:6.4em;color:#c9d6e2;font-size:12px}
+.timer-bar{flex:1;height:8px;background:#17364c;border-radius:99px;overflow:hidden;direction:ltr}
+.timer-bar>i{display:block;height:100%;width:100%;background:var(--teal2);border-radius:99px;
+  transform:scaleX(1);transform-origin:left center;will-change:transform}
+.timer-row.urgent .timer-q{color:#fb7185}
+.timer-row.urgent .timer-bar>i{background:var(--bad)}
+.end-times{width:min(420px,100%);text-align:right;margin:4px 0 10px}
+.end-times p{font-size:15px;margin:4px 0;font-weight:700;color:var(--ink)}
+.end-times bdi{color:var(--gold);font-variant-numeric:tabular-nums;
+  font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace}
 .hud .sp{margin-inline-start:auto}
 .hud button{background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:6px 10px;min-height:36px;font-weight:800;font-size:13px}
 .lives{color:#fb7185;letter-spacing:1px}
@@ -91,6 +106,7 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
 <div id="screen-menu" class="screen on">
   <p class="badge-school">مدرسة الكعبان الابتدائية الإعدادية الثانوية للبنين<br>قسم العلوم الثانوي</p>
   <h1>برنامج رفع الكفاءة</h1>
+  <p class="credit">إعداد المعلم بلال زيدان</p>
   <p class="sub">لعبة فيزياء الصف الحادي عشر<br><bdi dir="ltr">2026 – 2027</bdi> — 30 سؤالًا تفاعليًا</p>
   <div class="row-btns">
     <button class="btn" id="btnGoModes" type="button">ابدأ اللعب</button>
@@ -98,7 +114,7 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
     <button class="btn ghost" id="btnMuteMenu" type="button">الصوت: تشغيل</button>
     <a class="btn ghost" href="https://belalzidan20-coder.github.io/physics11/" style="text-decoration:none;display:flex;align-items:center;justify-content:center">عودة إلى الأسئلة والحلول</a>
   </div>
-  <p class="foot">مدرسة الكعبان الابتدائية الإعدادية الثانوية للبنين</p>
+  <p class="foot">مدرسة الكعبان الابتدائية الإعدادية الثانوية للبنين — إعداد المعلم بلال زيدان</p>
 </div>
 
 <div id="screen-modes" class="screen">
@@ -129,6 +145,8 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
       <li><strong>الطيّارة:</strong> اسحب الشاشة أو استخدم الأسهم، ثم اضغط «أطلق» لتصيب حرف الإجابة الصحيحة.</li>
       <li><strong>البالونات:</strong> اضغط مباشرة على البالون الصحيح، أو حرّك المدفع بالأسهم ثم اضغط «أطلق».</li>
       <li>الإجابة الصحيحة تضيف نقاطًا، والخاطئة تخصم حياة (ثلاث حيوات).</li>
+      <li>لكل سؤال <bdi dir="ltr">30.00</bdi> ثانية. إذا انتهى الوقت تُخصم حياة ويظهر الحل ثم السؤال التالي.</li>
+      <li>الطلقة التي لا تصيب هدفًا وتخرج من الشاشة تخصم حياة، وتظهر الرسالة «خطأ! <bdi dir="ltr">-1</bdi>».</li>
       <li>بعد كل إجابة صحيحة يظهر شرح مختصر من الكتاب، ثم السؤال التالي.</li>
       <li>المرحلة 3 هي أسئلة المقالي نفسها، حُوّلت إلى اختيار من متعدد.</li>
     </ul>
@@ -146,6 +164,11 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
     <span class="sp">⭐ <bdi dir="ltr" id="hudScore">0</bdi></span>
     <span class="lives" id="hudLives">♥♥♥</span>
     <button type="button" id="btnMuteGame">♪</button>
+  </div>
+  <div class="timer-row" id="timerRow" dir="ltr">
+    <span class="timer-q" id="hudQTime">30.00</span>
+    <div class="timer-bar" id="hudBar" aria-hidden="true"><i id="hudBarFill"></i></div>
+    <span class="timer-tot" id="hudTot">00:00.00</span>
   </div>
   <div class="qbox">
     <div class="qt" id="qText"></div>
@@ -178,13 +201,18 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
 <div id="screen-end" class="screen">
   <h1 id="endTitle">انتهت اللعبة</h1>
   <p class="stat">النتيجة: <bdi dir="ltr" id="endScore">0</bdi></p>
+  <div class="end-times">
+    <p>الوقت الكلي: <bdi dir="ltr" id="endTot">00:00.00</bdi></p>
+    <p>متوسط السؤال: <bdi dir="ltr" id="endAvg">—</bdi></p>
+    <p>أسرع إجابة: <bdi dir="ltr" id="endFast">—</bdi></p>
+  </div>
   <p class="sub" id="endSub"></p>
   <div class="row-btns">
     <button class="btn" id="btnReplay" type="button">العب مرة أخرى</button>
     <button class="btn teal" id="btnChange" type="button">تغيير النمط</button>
     <a class="btn ghost" href="https://belalzidan20-coder.github.io/physics11/" style="text-decoration:none;display:flex;align-items:center;justify-content:center">عودة إلى الأسئلة والحلول</a>
   </div>
-  <p class="foot">مدرسة الكعبان الابتدائية الإعدادية الثانوية للبنين</p>
+  <p class="foot">مدرسة الكعبان الابتدائية الإعدادية الثانوية للبنين — إعداد المعلم بلال زيدان</p>
 </div>
 
 <script>
@@ -205,6 +233,11 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   let running = false, W = 360, H = 400, dpr = 1;
   let keys = { l:false, r:false, act:false };
   let lastFire = 0, t0 = 0, elapsed = 0;
+  const Q_LIMIT = 30;
+  let qLeft = Q_LIMIT * 1000, qOrigin = 0, qClockOn = false;
+  let gameAccum = 0, gameOrigin = 0, gameClockOn = false;
+  let answerTimes = [], qTimesAll = [], qTimedRecorded = false;
+  let lastTickBucket = null, timedOut = false;
   let plane, bullets, targets, parts, stars;
   let balloons, darts, cannon;
   let dragPlane = false;
@@ -242,6 +275,8 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     else if (kind === "coin") beep(980, 0.1, "square", 0.05);
     else if (kind === "boom") beep(90, 0.2, "sawtooth", 0.08);
     else if (kind === "pop") { beep(640, 0.05, "square", 0.07); beep(240, 0.12, "triangle", 0.06, 0.04); }
+    else if (kind === "tick") beep(1180, 0.045, "square", 0.045);
+    else if (kind === "miss") { beep(160, 0.18, "sawtooth", 0.07); beep(120, 0.16, "square", 0.05, 0.08); }
   }
   function syncMute(){
     const lab = muted ? "الصوت: إيقاف" : "الصوت: تشغيل";
@@ -298,6 +333,115 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   window.addEventListener("orientationchange", () => setTimeout(resize, 200));
   if (window.ResizeObserver) new ResizeObserver(function(){ resize(); }).observe($("cvwrap"));
 
+  /* ---------- precise timers ---------- */
+  function nowPerf(){ return performance.now(); }
+  function qRemain(now){
+    now = now || nowPerf();
+    if (!qClockOn) return qLeft;
+    return Math.max(0, qLeft - (now - qOrigin));
+  }
+  function gameElapsed(now){
+    now = now || nowPerf();
+    return gameAccum + (gameClockOn ? (now - gameOrigin) : 0);
+  }
+  function pauseClocks(now){
+    now = now || nowPerf();
+    if (qClockOn) { qLeft = qRemain(now); qClockOn = false; }
+    if (gameClockOn) { gameAccum += now - gameOrigin; gameClockOn = false; }
+  }
+  function startQuestionClock(now){
+    now = now || nowPerf();
+    qLeft = Q_LIMIT * 1000;
+    qOrigin = now;
+    qClockOn = true;
+    lastTickBucket = null;
+    timedOut = false;
+    qTimedRecorded = false;
+    if (!gameClockOn) { gameOrigin = now; gameClockOn = true; }
+    paintTimer(now);
+  }
+  function fmtCC(ms){
+    const t = Math.max(0, ms);
+    const sec = Math.floor(t / 1000);
+    const cc = Math.floor((t % 1000) / 10);
+    return sec + "." + String(cc).padStart(2, "0");
+  }
+  function fmtMMSSCC(ms){
+    const t = Math.max(0, Math.floor(ms));
+    const cs = Math.floor(t / 10);
+    const cc = cs % 100;
+    const totalSec = Math.floor(cs / 100);
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0") + "." + String(cc).padStart(2, "0");
+  }
+  function recordQuestionTime(now, forceLimit){
+    if (qTimedRecorded) return;
+    qTimedRecorded = true;
+    const used = forceLimit ? Q_LIMIT * 1000 : (Q_LIMIT * 1000 - qRemain(now || nowPerf()));
+    qTimesAll.push(Math.max(0, used));
+    return used;
+  }
+  function clearProjectiles(){
+    if (bullets) bullets.forEach(function(b){ b.spent = true; });
+    if (darts) darts.forEach(function(d){ d.spent = true; });
+  }
+  function shotInFlight(){
+    if (mode === "plane" && bullets) return bullets.some(function(b){ return !b.spent; });
+    if (mode === "balloon" && darts) return darts.some(function(d){ return !d.spent; });
+    return false;
+  }
+  function paintTimer(now){
+    now = now || nowPerf();
+    const rem = qRemain(now);
+    const qEl = $("hudQTime");
+    const fill = $("hudBarFill");
+    const tot = $("hudTot");
+    const row = $("timerRow");
+    if (qEl) qEl.textContent = fmtCC(rem);
+    if (tot) tot.textContent = fmtMMSSCC(gameElapsed(now));
+    if (fill) fill.style.transform = "scaleX(" + (rem / (Q_LIMIT * 1000)) + ")";
+    const urgent = rem <= 5000 + 1e-6;
+    if (row) row.classList.toggle("urgent", urgent && (qClockOn || rem < Q_LIMIT * 1000));
+    if (qClockOn && rem > 0 && rem <= 5000) {
+      const bucket = Math.max(1, Math.ceil(rem / 1000));
+      if (lastTickBucket !== bucket) {
+        lastTickBucket = bucket;
+        sfx("tick");
+      }
+    }
+  }
+  function onTimeout(){
+    if (!running || timedOut) return;
+    timedOut = true;
+    running = false;
+    const now = nowPerf();
+    recordQuestionTime(now, true);
+    pauseClocks(now);
+    clearProjectiles();
+    lives -= 1;
+    sfx("bad");
+    $("hudLives").textContent = hearts();
+    toast("انتهى الوقت");
+    paintTimer(now);
+    openSol(false, lives <= 0);
+  }
+  function onMiss(){
+    if (!running) return;
+    lives -= 1;
+    sfx("miss");
+    $("hudLives").textContent = hearts();
+    toast("خطأ! -1");
+    if (lives <= 0) {
+      running = false;
+      const now = nowPerf();
+      recordQuestionTime(now, false);
+      pauseClocks(now);
+      clearProjectiles();
+      openSol(false, true);
+    }
+  }
+
   /* ---------- HUD / question ---------- */
   function hearts(){ return "♥".repeat(Math.max(0, lives)) + "♡".repeat(Math.max(0, 3 - lives)); }
   function renderQ(){
@@ -339,12 +483,17 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   function startGame(m){
     mode = m;
     qi = 0; score = 0; lives = 3; nCorrect = 0;
+    elapsed = 0;
+    gameAccum = 0; gameClockOn = false; qClockOn = false;
+    answerTimes = []; qTimesAll = [];
+    qLeft = Q_LIMIT * 1000;
     audio();
     show("screen-play");
     resize();
     renderQ();
     setupLevel();
-    showStage(() => { running = true; });
+    paintTimer();
+    showStage(() => { running = true; startQuestionClock(); });
   }
 
   function setupLevel(){
@@ -355,9 +504,23 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
 
   function endGame(win){
     running = false;
+    const now = nowPerf();
+    pauseClocks(now);
     $("solOver").classList.remove("on");
     $("endTitle").textContent = win ? "أحسنت! أكملت الأسئلة" : "انتهت الحيوات";
     $("endScore").textContent = String(score);
+    $("endTot").textContent = fmtMMSSCC(gameElapsed(now));
+    if (qTimesAll.length) {
+      const avg = qTimesAll.reduce(function(a, b){ return a + b; }, 0) / qTimesAll.length;
+      $("endAvg").textContent = fmtCC(avg) + " ث";
+    } else {
+      $("endAvg").textContent = "—";
+    }
+    if (answerTimes.length) {
+      $("endFast").textContent = fmtCC(Math.min.apply(null, answerTimes)) + " ث";
+    } else {
+      $("endFast").textContent = "—";
+    }
     $("endSub").innerHTML = "إجابات صحيحة: <bdi dir='ltr'>" + nCorrect + " / 30</bdi> — وصلت إلى السؤال <bdi dir='ltr'>" + Math.min(qi + 1, 30) + "</bdi>";
     show("screen-end");
   }
@@ -365,19 +528,29 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   function onCorrect(){
     if (!running) return;
     running = false;
+    const now = nowPerf();
+    const used = recordQuestionTime(now, false);
+    if (used != null) answerTimes.push(used);
+    pauseClocks(now);
+    clearProjectiles();
     score += 100 + lives * 10;
     nCorrect += 1;
     sfx("ok");
     $("hudScore").textContent = String(score);
+    paintTimer(now);
     openSol(true, false);
   }
   function onWrong(){
     if (!running) return;
+    clearProjectiles();
     lives -= 1;
     sfx("bad");
     $("hudLives").textContent = hearts();
     if (lives <= 0) {
       running = false;
+      const now = nowPerf();
+      recordQuestionTime(now, false);
+      pauseClocks(now);
       openSol(false, true);
     } else {
       toast("خطأ — حاول مرة أخرى");
@@ -403,8 +576,8 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     qi += 1;
     renderQ();
     setupLevel();
-    if (QUESTIONS[qi].st !== prevStage) showStage(() => { running = true; });
-    else running = true;
+    if (QUESTIONS[qi].st !== prevStage) showStage(() => { running = true; startQuestionClock(); });
+    else { running = true; startQuestionClock(); }
   }
 
   /* ---------- particles ---------- */
@@ -440,11 +613,12 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     stars = Array.from({ length: 30 }, () => ({ x: Math.random() * W, y: Math.random() * H, s: 0.6 + Math.random() * 1.6, v: 12 + Math.random() * 28 }));
   }
   function fire(){
+    if (!running || !plane) return;
+    if (shotInFlight()) return;
     const now = performance.now();
-    if (now - lastFire < 260) return;
+    if (now - lastFire < 180) return;
     lastFire = now;
-    if (!plane) return;
-    bullets.push({ x: plane.x, y: plane.y - 16, vy: -420 });
+    bullets.push({ x: plane.x, y: plane.y - 16, vy: -420, spent: false });
     sfx("shot");
   }
   function setupAfterResizePlane(){
@@ -463,7 +637,10 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     stars.forEach((s) => { s.y += s.v * dt; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } });
 
     bullets.forEach((b) => { b.y += b.vy * dt; });
-    bullets = bullets.filter((b) => b.y > -20);
+    for (const b of bullets) {
+      if (!b.spent && b.y < -12) { b.spent = true; onMiss(); }
+    }
+    bullets = bullets.filter((b) => b.y > -20 && !b.spent);
 
     const q = QUESTIONS[qi];
     targets.forEach((tg, i) => {
@@ -479,7 +656,8 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     for (const b of bullets) {
       for (const tg of targets) {
         if (tg.dead) continue;
-        if (Math.abs(b.x - tg.x) < tg.w / 2 + 4 && Math.abs(b.y - tg.y) < tg.h / 2 + 4) {
+        if (!b.spent && Math.abs(b.x - tg.x) < tg.w / 2 + 4 && Math.abs(b.y - tg.y) < tg.h / 2 + 4) {
+          b.spent = true;
           b.y = -99;
           if (tg.k === q.ans) {
             burst(tg.x, tg.y, "#f4c95d", 16);
@@ -576,8 +754,9 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   }
   function balloonFire(){
     if (!cannon || !running) return;
+    if (shotInFlight()) return;
     const now = performance.now();
-    if (now - lastFire < 240) return;
+    if (now - lastFire < 180) return;
     lastFire = now;
     const speed = 480;
     const tip = 28;
@@ -585,7 +764,8 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
       x: cannon.x + Math.cos(cannon.ang) * tip,
       y: cannon.y + Math.sin(cannon.ang) * tip,
       vx: Math.cos(cannon.ang) * speed,
-      vy: Math.sin(cannon.ang) * speed
+      vy: Math.sin(cannon.ang) * speed,
+      spent: false
     });
     sfx("shot");
   }
@@ -624,13 +804,20 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     balloons = balloons.filter(function(b){ return !b.dead || b.pop > 0; });
 
     darts.forEach(function(d){ d.x += d.vx * dt; d.y += d.vy * dt; });
-    darts = darts.filter(function(d){ return d.y > -20 && d.y < H + 20 && d.x > -20 && d.x < W + 20; });
+    for (const d of darts) {
+      if (!d.spent && (d.y < -12 || d.y > H + 12 || d.x < -12 || d.x > W + 12)) {
+        d.spent = true;
+        onMiss();
+      }
+    }
+    darts = darts.filter(function(d){ return !d.spent && d.y > -20 && d.y < H + 20 && d.x > -20 && d.x < W + 20; });
 
     const q = QUESTIONS[qi];
     for (const d of darts) {
       for (const b of balloons) {
         if (b.dead) continue;
-        if (Math.hypot(d.x - b.x, d.y - b.y) < b.r + 5) {
+        if (!d.spent && Math.hypot(d.x - b.x, d.y - b.y) < b.r + 5) {
+          d.spent = true;
           d.y = -99;
           popBalloon(b, b.k === q.ans);
         }
@@ -757,9 +944,12 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
 /* ---------- loop ---------- */
   function frame(t){
     requestAnimationFrame(frame);
+    const now = performance.now();
     const dt = Math.min(0.033, (t - t0) / 1000 || 0.016);
     t0 = t;
     if (!$("screen-play").classList.contains("on")) return;
+    paintTimer(now);
+    if (running && qClockOn && qRemain(now) <= 0) onTimeout();
     if (running) {
       elapsed += dt;
       if (mode === "plane") updatePlane(dt);
@@ -848,7 +1038,7 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   $("btnMuteMenu").onclick = toggleMute;
   $("btnMuteGame").onclick = toggleMute;
   $("btnNext").onclick = afterSol;
-  $("btnQuit").onclick = () => { running = false; $("solOver").classList.remove("on"); show("screen-modes"); };
+  $("btnQuit").onclick = () => { running = false; pauseClocks(); $("solOver").classList.remove("on"); show("screen-modes"); };
   $("btnReplay").onclick = () => startGame(mode);
   $("btnChange").onclick = () => show("screen-modes");
   syncMute();
