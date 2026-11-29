@@ -93,6 +93,11 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
 .toast{position:absolute;top:12%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);
   color:#fff;padding:8px 16px;border-radius:999px;font-weight:800;z-index:15;pointer-events:none;opacity:0;transition:opacity .2s}
 .toast.on{opacity:1}
+.pts-pop{position:absolute;left:50%;top:16%;transform:translate(-50%,8px);font-weight:800;font-size:30px;
+  color:#f4c95d;text-shadow:0 2px 0 #0b1c2c,0 0 14px rgba(244,201,93,.55);pointer-events:none;z-index:16;
+  opacity:0;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;
+  font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;transition:opacity .15s,transform .65s ease-out}
+.pts-pop.on{opacity:1;transform:translate(-50%,-16px)}
 .stage-pop{font-size:1.4rem;font-weight:800;text-align:center;color:#fff}
 .stat{font-size:1.4rem;margin:8px 0;color:var(--gold)}
 @media(min-width:700px){
@@ -124,7 +129,7 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
     <div class="mode-card">
       <span class="icon">✈</span>
       <h2>إطلاق الطيّارة</h2>
-      <p>حرّك الطائرة يمينًا ويسارًا، وأطلق على الهدف الذي يحمل حرف الإجابة الصحيحة. الإجابة الخطأ تخصم حياة.</p>
+      <p>حرّك الطائرة يمينًا ويسارًا، وأطلق على حرف الإجابة الصحيحة. طائرات العدو تدخل وتطلق النار؛ إسقاطها يعطي نقاطًا، والإصابة تخصم حياة.</p>
       <button class="btn teal" id="btnPlane" type="button">لعب نمط الطيّارة</button>
     </div>
     <div class="mode-card">
@@ -142,10 +147,11 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
   <div class="howto">
     <ul>
       <li>لكل سؤال أربعة خيارات <bdi dir="ltr">A B C D</bdi>. اقرأ السؤال والخيارات أعلى الشاشة.</li>
-      <li><strong>الطيّارة:</strong> اسحب الشاشة أو استخدم الأسهم، ثم اضغط «أطلق» لتصيب حرف الإجابة الصحيحة.</li>
+      <li><strong>الطيّارة:</strong> اسحب الشاشة أو استخدم الأسهم، ثم اضغط «أطلق» لتصيب حرف الإجابة الصحيحة. طائرات عدو تدخل وتطلق عليك؛ أسقطها بنقطة إضافية، وإذا أصابتك تخصم حياة مع حماية قصيرة.</li>
       <li><strong>البالونات:</strong> اضغط مباشرة على البالون الصحيح، أو حرّك المدفع بالأسهم ثم اضغط «أطلق».</li>
       <li>الإجابة الصحيحة تضيف نقاطًا، والخاطئة تخصم حياة (ثلاث حيوات).</li>
       <li>لكل سؤال <bdi dir="ltr">30.00</bdi> ثانية. إذا انتهى الوقت تُخصم حياة ويظهر الحل ثم السؤال التالي.</li>
+      <li>نقاط الإجابة الصحيحة من <bdi dir="ltr">100</bdi> إلى <bdi dir="ltr">500</bdi> حسب الوقت المتبقي (كلّما أجبت أسرع زادت النقاط). الخطأ أو انتهاء الوقت لا يضيفان نقاطًا، ويظهر مجموع النقاط في نهاية اللعبة.</li>
       <li>الطلقة التي لا تصيب هدفًا وتخرج من الشاشة تخصم حياة، وتظهر الرسالة «خطأ! <bdi dir="ltr">-1</bdi>».</li>
       <li>بعد كل إجابة صحيحة يظهر شرح مختصر من الكتاب، ثم السؤال التالي.</li>
       <li>المرحلة 3 هي أسئلة المقالي نفسها، حُوّلت إلى اختيار من متعدد.</li>
@@ -178,6 +184,7 @@ h1{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:800;line-height:1.35;margin:4p
   <div id="cvwrap">
     <canvas id="cv"></canvas>
     <div class="toast" id="toast"></div>
+    <div class="pts-pop" id="ptsPop" dir="ltr"></div>
     <div class="overlay" id="solOver">
       <div class="card" id="solCard">
         <h3 id="solTitle"></h3>
@@ -241,6 +248,8 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   let plane, bullets, targets, parts, stars;
   let balloons, darts, cannon;
   let dragPlane = false;
+  let enemies, eBullets, floats;
+  let invulnUntil = 0;
 
   /* ---------- audio ---------- */
   let ac = null;
@@ -277,6 +286,8 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     else if (kind === "pop") { beep(640, 0.05, "square", 0.07); beep(240, 0.12, "triangle", 0.06, 0.04); }
     else if (kind === "tick") beep(1180, 0.045, "square", 0.045);
     else if (kind === "miss") { beep(160, 0.18, "sawtooth", 0.07); beep(120, 0.16, "square", 0.05, 0.08); }
+    else if (kind === "eshot") beep(320, 0.07, "square", 0.035);
+    else if (kind === "edown") { beep(180, 0.12, "sawtooth", 0.06); beep(720, 0.1, "triangle", 0.06, 0.05); }
   }
   function syncMute(){
     const lab = muted ? "الصوت: إيقاف" : "الصوت: تشغيل";
@@ -385,6 +396,7 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   function clearProjectiles(){
     if (bullets) bullets.forEach(function(b){ b.spent = true; });
     if (darts) darts.forEach(function(d){ d.spent = true; });
+    if (eBullets) eBullets.forEach(function(eb){ eb.spent = true; });
   }
   function shotInFlight(){
     if (mode === "plane" && bullets) return bullets.some(function(b){ return !b.spent; });
@@ -487,6 +499,7 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     gameAccum = 0; gameClockOn = false; qClockOn = false;
     answerTimes = []; qTimesAll = [];
     qLeft = Q_LIMIT * 1000;
+    invulnUntil = 0; floats = [];
     audio();
     show("screen-play");
     resize();
@@ -525,18 +538,63 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     show("screen-end");
   }
 
+  function ptsForCorrect(now){
+    const rem = qRemain(now);
+    const pts = 100 + Math.round((rem / (Q_LIMIT * 1000)) * 400);
+    return Math.max(100, Math.min(500, pts));
+  }
+  function showPtsPop(n){
+    const el = $("ptsPop");
+    if (!el) return;
+    el.textContent = "+" + n;
+    el.classList.remove("on");
+    void el.offsetWidth;
+    el.classList.add("on");
+    clearTimeout(showPtsPop._t);
+    showPtsPop._t = setTimeout(function(){ el.classList.remove("on"); }, 950);
+  }
+  function addScore(n, x, y, pop){
+    if (!n) return;
+    score += n;
+    $("hudScore").textContent = String(score);
+    if (pop) showPtsPop(n);
+    if (x != null && y != null) addFloat(x, y, "+" + n, "#f4c95d");
+  }
+  function addFloat(x, y, text, color){
+    if (!floats) floats = [];
+    floats.push({ x: x, y: y, text: text, color: color || "#f4c95d", life: 0.9 });
+  }
+  function stepFloats(dt){
+    if (!floats) return;
+    floats.forEach(function(f){ f.life -= dt; f.y -= 46 * dt; });
+    floats = floats.filter(function(f){ return f.life > 0; });
+  }
+  function drawFloats(){
+    if (!floats) return;
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 18px Tahoma,sans-serif";
+    floats.forEach(function(f){
+      ctx.globalAlpha = Math.min(1, f.life * 2);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, f.y);
+    });
+    ctx.globalAlpha = 1;
+    ctx.restore();
+  }
   function onCorrect(){
     if (!running) return;
     running = false;
     const now = nowPerf();
+    const pts = ptsForCorrect(now);
     const used = recordQuestionTime(now, false);
     if (used != null) answerTimes.push(used);
     pauseClocks(now);
     clearProjectiles();
-    score += 100 + lives * 10;
+    addScore(pts, W / 2, H * 0.28, true);
     nCorrect += 1;
     sfx("ok");
-    $("hudScore").textContent = String(score);
     paintTimer(now);
     openSol(true, false);
   }
@@ -599,6 +657,9 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
   /* ---------- PLANE ---------- */
   function setupPlane(){
     bullets = [];
+    eBullets = [];
+    floats = floats || [];
+    invulnUntil = 0;
     plane = { x: W / 2, y: H - 36, w: 52, h: 28, vx: 0 };
     const lanes = [0.15, 0.38, 0.62, 0.85];
     targets = QUESTIONS[qi].ch.map((c, i) => ({
@@ -611,7 +672,59 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
       dead: false
     }));
     stars = Array.from({ length: 30 }, () => ({ x: Math.random() * W, y: Math.random() * H, s: 0.6 + Math.random() * 1.6, v: 12 + Math.random() * 28 }));
+    setupEnemies();
   }
+  function levelTune(){
+    const st = QUESTIONS[qi].st;
+    const n = qi + 1;
+    return {
+      count: st === 1 ? 1 : 2,
+      delay: st === 1 ? 1.55 : st === 2 ? 1.1 : 0.8,
+      stagger: 0.75,
+      speed: 52 + st * 16 + n * 0.6,
+      fireEvery: st === 1 ? 2.45 : st === 2 ? 1.95 : 1.65,
+      firstFire: st === 1 ? 1.2 : 0.85,
+      bSpeed: 120 + st * 28,
+      bonus: 20 + st * 10
+    };
+  }
+  function setupEnemies(){
+    enemies = [];
+    eBullets = [];
+    const t = levelTune();
+    for (let i = 0; i < t.count; i++) {
+      const fromLeft = (i % 2 === 0);
+      enemies.push({
+        x: fromLeft ? -46 : W + 46,
+        y: H * (0.34 + (i % 2) * 0.11),
+        vx: (fromLeft ? 1 : -1) * t.speed,
+        ph: i * 1.7,
+        w: 36, h: 24,
+        delay: t.delay + i * t.stagger,
+        fireCd: t.firstFire + i * 0.35,
+        dead: false
+      });
+    }
+  }
+  function playerHit(){
+    if (!running) return;
+    const now = nowPerf();
+    if (now < invulnUntil) return;
+    lives -= 1;
+    invulnUntil = now + 1800;
+    sfx("bad");
+    if (plane) burst(plane.x, plane.y, "#fb7185", 14);
+    $("hudLives").textContent = hearts();
+    toast("إصابة! -1");
+    if (lives <= 0) {
+      running = false;
+      recordQuestionTime(now, false);
+      pauseClocks(now);
+      clearProjectiles();
+      openSol(false, true);
+    }
+  }
+  const ENEMY_PAL = { body: "#e11d48", wing: "#7f1d1d", cock: "#fbbf24" };
   function fire(){
     if (!running || !plane) return;
     if (shotInFlight()) return;
@@ -637,10 +750,6 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     stars.forEach((s) => { s.y += s.v * dt; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } });
 
     bullets.forEach((b) => { b.y += b.vy * dt; });
-    for (const b of bullets) {
-      if (!b.spent && b.y < -12) { b.spent = true; onMiss(); }
-    }
-    bullets = bullets.filter((b) => b.y > -20 && !b.spent);
 
     const q = QUESTIONS[qi];
     targets.forEach((tg, i) => {
@@ -653,10 +762,29 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
       tg.x = Math.max(30, Math.min(W - 30, tg.x));
     });
 
+    updateEnemies(dt);
+
+    // player shots vs enemies first (mid-screen), does not count as a miss
+    if (enemies) {
+      for (const b of bullets) {
+        if (b.spent) continue;
+        for (const en of enemies) {
+          if (en.dead || en.delay > 0) continue;
+          if (Math.abs(b.x - en.x) < en.w / 2 + 3 && Math.abs(b.y - en.y) < en.h / 2 + 4) {
+            b.spent = true;
+            b.y = -99;
+            destroyEnemy(en);
+            break;
+          }
+        }
+      }
+    }
+
     for (const b of bullets) {
+      if (b.spent) continue;
       for (const tg of targets) {
         if (tg.dead) continue;
-        if (!b.spent && Math.abs(b.x - tg.x) < tg.w / 2 + 4 && Math.abs(b.y - tg.y) < tg.h / 2 + 4) {
+        if (Math.abs(b.x - tg.x) < tg.w / 2 + 4 && Math.abs(b.y - tg.y) < tg.h / 2 + 4) {
           b.spent = true;
           b.y = -99;
           if (tg.k === q.ans) {
@@ -672,7 +800,74 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
         }
       }
     }
+
+    for (const b of bullets) {
+      if (!b.spent && b.y < -12) { b.spent = true; onMiss(); }
+    }
+    bullets = bullets.filter((b) => b.y > -20 && !b.spent);
     stepParts(dt);
+    stepFloats(dt);
+  }
+  function destroyEnemy(en){
+    if (!en || en.dead) return;
+    en.dead = true;
+    burst(en.x, en.y, "#fb7185", 16);
+    burst(en.x, en.y, "#fbbf24", 8);
+    sfx("edown");
+    const bonus = levelTune().bonus;
+    addScore(bonus, en.x, en.y - 8, false);
+  }
+  function updateEnemies(dt){
+    if (!enemies) return;
+    const t = levelTune();
+    const now = nowPerf();
+    enemies.forEach(function(en){
+      if (en.dead) return;
+      if (en.delay > 0) { en.delay -= dt; return; }
+      en.ph += dt;
+      en.x += en.vx * dt;
+      en.y += Math.sin(en.ph * 1.5) * 26 * dt;
+      if (en.x < 26) { en.x = 26; en.vx = Math.abs(en.vx); }
+      if (en.x > W - 26) { en.x = W - 26; en.vx = -Math.abs(en.vx); }
+      const yMin = Math.max(64, H * 0.22);
+      const yMax = Math.max(yMin + 20, H - 150);
+      if (en.y < yMin) en.y = yMin;
+      if (en.y > yMax) en.y = yMax;
+      en.fireCd -= dt;
+      if (running && en.fireCd <= 0 && plane) {
+        en.fireCd = t.fireEvery * (0.88 + Math.random() * 0.28);
+        const dx = plane.x - en.x;
+        const dy = plane.y - en.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const vx = (dx / len) * t.bSpeed * 0.5;
+        const vy = Math.max(t.bSpeed * 0.82, (dy / len) * t.bSpeed);
+        eBullets.push({ x: en.x, y: en.y + 12, vx: vx, vy: vy, spent: false });
+        sfx("eshot");
+      }
+    });
+    enemies = enemies.filter(function(en){ return !en.dead; });
+
+    if (!eBullets) eBullets = [];
+    eBullets.forEach(function(eb){ eb.x += eb.vx * dt; eb.y += eb.vy * dt; });
+    if (running && plane) {
+      const inv = now < invulnUntil;
+      for (const eb of eBullets) {
+        if (eb.spent) continue;
+        if (Math.hypot(eb.x - plane.x, eb.y - plane.y) < 16) {
+          eb.spent = true;
+          if (!inv) playerHit();
+        }
+      }
+      if (!inv) {
+        for (const en of enemies) {
+          if (en.dead || en.delay > 0) continue;
+          if (Math.hypot(en.x - plane.x, en.y - plane.y) < 22) playerHit();
+        }
+      }
+    }
+    eBullets = eBullets.filter(function(eb){
+      return !eb.spent && eb.y < H + 24 && eb.y > -24 && eb.x > -24 && eb.x < W + 24;
+    });
   }
 
   function roundRect(x, y, w, h, r){
@@ -709,25 +904,52 @@ const QUESTIONS = [{"n":1,"q":"في الشكل التالي ماذا تمثل ا
     });
 
     bullets.forEach((b) => {
+      if (b.spent) return;
       ctx.fillStyle = "#f4c95d";
       ctx.beginPath(); ctx.arc(b.x, b.y, 3.5, 0, 6.3); ctx.fill();
       ctx.fillStyle = "rgba(244,201,93,.35)";
       ctx.fillRect(b.x - 1.5, b.y, 3, 14);
     });
 
-    drawShip(plane.x, plane.y, keys.l ? -0.2 : keys.r ? 0.2 : 0);
+    if (eBullets) {
+      eBullets.forEach(function(eb){
+        if (eb.spent) return;
+        ctx.fillStyle = "#fb7185";
+        ctx.beginPath(); ctx.arc(eb.x, eb.y, 4, 0, 6.3); ctx.fill();
+        ctx.fillStyle = "rgba(251,113,133,.4)";
+        ctx.fillRect(eb.x - 1.5, eb.y - 10, 3, 10);
+      });
+    }
+    if (enemies) {
+      enemies.forEach(function(en){
+        if (en.dead || en.delay > 0) return;
+        drawShip(en.x, en.y, Math.PI + Math.sin(en.ph) * 0.12, ENEMY_PAL, 0.84, 1);
+      });
+    }
+
+    if (plane) {
+      let alpha = 1;
+      if (nowPerf() < invulnUntil) alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(nowPerf() / 70));
+      drawShip(plane.x, plane.y, keys.l ? -0.2 : keys.r ? 0.2 : 0, null, 1, alpha);
+    }
     drawParts();
+    drawFloats();
   }
-  function drawShip(x, y, tilt){
+  function drawShip(x, y, tilt, pal, scale, alpha){
+    pal = pal || { body: "#14b8a6", wing: "#0e5e5a", cock: "#f4c95d" };
+    if (scale == null) scale = 1;
+    if (alpha == null) alpha = 1;
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(tilt);
-    ctx.fillStyle = "#14b8a6";
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = pal.body;
     ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(16, 10); ctx.lineTo(0, 5); ctx.lineTo(-16, 10); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#0e5e5a";
+    ctx.fillStyle = pal.wing;
     ctx.beginPath(); ctx.moveTo(-20, 4); ctx.lineTo(-8, 0); ctx.lineTo(-8, 8); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(20, 4); ctx.lineTo(8, 0); ctx.lineTo(8, 8); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#f4c95d";
+    ctx.fillStyle = pal.cock;
     ctx.beginPath(); ctx.ellipse(0, -4, 5, 6, 0, 0, 6.3); ctx.fill();
     ctx.restore();
   }
