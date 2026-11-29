@@ -288,6 +288,14 @@
   .fcard li:first-child { border-top: 0; }
   .fcard li .s { font-weight: 800; color: var(--navy); min-width: 2.4em; text-align: center; }
 
+  a.play-cta{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:10px 0 4px;background:linear-gradient(90deg,#0e8a86,#1F3A5F);
+    color:#fff !important;text-decoration:none;border:0;border-radius:14px;
+    padding:12px 14px;min-height:48px;font-weight:800;font-size:16px;
+    box-shadow:0 4px 14px rgba(14,138,134,.28);
+  }
+  a.play-cta:active{transform:scale(.98)}
   @media print {
     .toolbar, .toggle { display: none !important; }
     .solution { display: block !important; break-inside: avoid; }
@@ -321,7 +329,8 @@
 <div class="wrap">
   <div class="panel">
     <p style="margin:0 0 8px">ثلاثون سؤالًا من برنامج رفع الكفاءة: عشرون اختيارًا من متعدد، ثم عشرة أسئلة مقالية. اختر الإجابة لتظهر لك النتيجة فورًا، ثم اضغط «إظهار الحل» لقراءة الشرح.</p>
-    <nav class="toc" aria-label="أقسام الصفحة">
+    <a class="play-cta" href="https://belalzidan20-coder.github.io/physics11/game/">✈ &nbsp; العب اللعبة التفاعلية (طيّارة ومنصّات)</a>
+        <nav class="toc" aria-label="أقسام الصفحة">
       <a href="#formulas">ورقة القوانين</a>
       <a href="#q1">الاختيار من متعدد</a>
       <a href="#written">الأسئلة المقالية</a>
