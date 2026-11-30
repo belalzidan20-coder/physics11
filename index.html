@@ -214,6 +214,25 @@
   }
   .step[hidden] { display: none !important; }
   .step-title { font-weight: 800; color: var(--navy); margin: 0 0 8px; font-size: 15px; }
+  .branch {
+    margin: 14px 0;
+    padding: 12px 12px 6px;
+    border: 1px solid #cfe0e4;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .branch-title {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-weight: 800; color: var(--navy); font-size: 16px; margin: 0 0 10px;
+  }
+  .branch-title .let {
+    flex: 0 0 28px; height: 28px; border-radius: 8px;
+    background: var(--teal); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px;
+  }
+  .branch-lead { color: #5B6B7A; font-size: 14.5px; line-height: 1.7; margin: 8px 0 4px; }
+
   .step-fb { margin: 4px 0 10px; font-size: 14.5px; line-height: 1.65; color: var(--teal-d); }
   .choice span:not(.let) { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
   .choice bdi { white-space: normal; }
@@ -921,38 +940,106 @@
 <h2 id="written" style="color:var(--navy);margin:28px 0 8px;font-size:1.2rem">الأسئلة المقالية — اختيار من متعدد على خطوات</h2>
 <p class="sub" style="margin:0 0 14px;color:#5B6B7A;font-size:14.5px;line-height:1.75">لكل سؤال حلّ على ثلاث خطوات: القانون (برموز الكتاب) ثم التعويض ثم الإجابة النهائية، أو الفكرة ثم التعليل ثم الاستنتاج. أجب عن كل خطوة لتظهر التي تليها.</p>
 <article class="qcard qcard-steps" id="q21" data-n="21">
-<div class="qhead"><div class="qnum">21</div><div class="qtext">مكثفاً سعته <bdi dir='ltr'>(C = 33 μF)</bdi> متصلاً على التوالي بمقاومة <bdi dir='ltr'>(R = 10 kΩ)</bdi> ومصدر فرق جهده <bdi dir='ltr'>(V<sub>o</sub> = 6 V)</bdi>. احسب ما يلي: <bdi dir='ltr'>1</bdi>- الشحنة الكهربائية &nbsp; <bdi dir='ltr'>2</bdi>- الطاقة المختزنة &nbsp; <bdi dir='ltr'>3</bdi>- الثابت الزمني<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
-
-
-  <div class="step" data-step="1" data-answer="B">
-  <p class="step-title">الخطوة 1: اختر القوانين الصحيحة (برموز الكتاب)</p>
+<div class="qhead"><div class="qnum">21</div><div class="qtext">مكثفاً سعته <bdi dir="ltr">(C = 33 μF)</bdi> متصلاً على التوالي بمقاومة <bdi dir="ltr">(R = 10 kΩ)</bdi> ومصدر فرق جهده <bdi dir="ltr">(V<sub>o</sub> = 6 V)</bdi>. احسب ما يلي: <bdi dir="ltr">A</bdi>- الشحنة الكهربائية &nbsp; <bdi dir="ltr">B</bdi>- الطاقة المختزنة &nbsp; <bdi dir="ltr">C</bdi>- الثابت الزمني<span class="tag">ثلاثة فروع — كل فرع 3 خطوات</span></div></div>
+<p class="branch-lead">يُحل كل فرع على حدة بثلاث خطوات: القانون (برموز الكتاب)، ثم التعويض، ثم الإجابة مع وحدتها. أجب عن كل خطوة لتظهر التي تليها.</p>
+<div class="branch" data-branch="A">
+  <h3 class="branch-title"><span class="let">A</span> الشحنة الكهربائية <bdi dir="ltr">Q</bdi></h3>
+<div class="step" data-step="1" data-answer="B">
+  <p class="step-title">الخطوة 1: اختر القانون الصحيح</p>
   <div class="choices grid2">
-    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">Q = C / V<sub>o</sub> ، E = Q V ، τ = R / C</bdi></span></button>
-    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">Q = C V<sub>o</sub> ، E = ½ Q V ، τ = R C</bdi></span></button>
-    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">Q = V<sub>o</sub> / C ، E = Q<sup>2</sup> C ، τ = C / R</bdi></span></button>
-    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">Q = C + V<sub>o</sub> ، E = C V<sub>o</sub> ، τ = R + C</bdi></span></button>
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">Q = C / V<sub>o</sub></bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">Q = C V<sub>o</sub></bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">Q = V<sub>o</sub> / C</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">Q = C + V<sub>o</sub></bdi></span></button>
   </div>
-  <p class="step-fb" hidden>من الكتاب: <bdi dir="ltr">Q = C V ، E = ½ Q V ، τ = R C</bdi>.</p>
+  <p class="step-fb" hidden>من الكتاب: <bdi dir="ltr">Q = C V</bdi>، وهنا <bdi dir="ltr">V = V<sub>o</sub></bdi>.</p>
 </div>
 <div class="step" data-step="2" data-answer="A" hidden>
   <p class="step-title">الخطوة 2: اختر التعويض الصحيح</p>
   <div class="choices grid2">
-    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> × 6 ، E = ½ × 33×10<sup>−6</sup> × 6<sup>2</sup> ، τ = 10×10<sup>3</sup> × 33×10<sup>−6</sup></bdi></span></button>
-    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> / 6 ، E = 33×10<sup>−6</sup> × 6 ، τ = 10×10<sup>3</sup> / 33×10<sup>−6</sup></bdi></span></button>
-    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">Q = 33 × 6 ، E = ½ × 33 × 6 ، τ = 10 × 33</bdi> دون تحويل الوحدات</span></button>
-    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> + 6 ، E = ½ × 6<sup>2</sup> ، τ = 10 + 33</bdi></span></button>
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> × 6</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> / 6</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">Q = 33 × 6</bdi> دون تحويل الوحدات</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> + 6</bdi></span></button>
   </div>
-  <p class="step-fb" hidden>حوّل <bdi dir="ltr">C = 33 μF = 33×10<sup>−6</sup> F ، R = 10 kΩ = 10×10<sup>3</sup> Ω</bdi> ثم عوّض في القوانين الثلاثة.</p>
+  <p class="step-fb" hidden>حوّل <bdi dir="ltr">C = 33 μF = 33×10<sup>−6</sup> F</bdi> ثم <bdi dir="ltr">Q = C V<sub>o</sub> = 33×10<sup>−6</sup> × 6</bdi>.</p>
 </div>
 <div class="step" data-step="3" data-answer="A" hidden>
-  <p class="step-title">الخطوة 3: اختر الإجابة النهائية مع وحداتها</p>
+  <p class="step-title">الخطوة 3: اختر الإجابة النهائية مع وحدتها</p>
   <div class="choices grid2">
-    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">Q = 1.98×10<sup>−4</sup> C ، E = 5.94×10<sup>−4</sup> J ، τ = 0.33 s</bdi></span></button>
-    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">Q = 1.98×10<sup>−3</sup> C ، E = 5.94×10<sup>−3</sup> J ، τ = 3.3 s</bdi></span></button>
-    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">Q = 198×10<sup>−6</sup> C ، E = 0.50 J ، τ = 0.033 s</bdi></span></button>
-    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> C ، E = 6 J ، τ = 10 s</bdi></span></button>
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">Q = 1.98×10<sup>−4</sup> C</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">Q = 1.98×10<sup>−3</sup> C</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">Q = 1.98×10<sup>−6</sup> C</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> C</bdi></span></button>
   </div>
-  <p class="step-fb" hidden><bdi dir="ltr">Q = 1.98×10<sup>−4</sup> C ، E = 5.94×10<sup>−4</sup> J ، τ = 0.33 s</bdi>.</p>
+  <p class="step-fb" hidden><bdi dir="ltr">Q = 198×10<sup>−6</sup> = 1.98×10<sup>−4</sup> C</bdi>.</p>
+</div>
+</div>
+<div class="branch" data-branch="B">
+  <h3 class="branch-title"><span class="let">B</span> الطاقة المختزنة <bdi dir="ltr">E</bdi></h3>
+<div class="step" data-step="1" data-answer="B">
+  <p class="step-title">الخطوة 1: اختر القانون الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">E = Q V</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">E = ½ Q V</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">E = Q<sup>2</sup> C</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">E = C V<sub>o</sub></bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>قانون الكتاب: <bdi dir="ltr">E = ½ Q V</bdi> (ويكافئه <bdi dir="ltr">E = ½ C V<sup>2</sup></bdi>).</p>
+</div>
+<div class="step" data-step="2" data-answer="A" hidden>
+  <p class="step-title">الخطوة 2: اختر التعويض الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">E = ½ × 33×10<sup>−6</sup> × 6<sup>2</sup></bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">E = 33×10<sup>−6</sup> × 6</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">E = ½ × 33 × 6</bdi> دون تحويل الوحدات</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">E = ½ × 6<sup>2</sup></bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>عوّض في <bdi dir="ltr">E = ½ C V<sup>2</sup></bdi> بعد تحويل <bdi dir="ltr">C</bdi> إلى فاراد، أو استخدم <bdi dir="ltr">Q</bdi> من الفرع <bdi dir="ltr">A</bdi>.</p>
+</div>
+<div class="step" data-step="3" data-answer="A" hidden>
+  <p class="step-title">الخطوة 3: اختر الإجابة النهائية مع وحدتها</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">E = 5.94×10<sup>−4</sup> J</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">E = 5.94×10<sup>−3</sup> J</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">E = 0.50 J</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">E = 1.98×10<sup>−4</sup> J</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden><bdi dir="ltr">E = 16.5×10<sup>−6</sup> × 36 = 5.94×10<sup>−4</sup> J</bdi>.</p>
+</div>
+</div>
+<div class="branch" data-branch="C">
+  <h3 class="branch-title"><span class="let">C</span> الثابت الزمني <bdi dir="ltr">τ</bdi></h3>
+<div class="step" data-step="1" data-answer="B">
+  <p class="step-title">الخطوة 1: اختر القانون الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">τ = R / C</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">τ = R C</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">τ = C / R</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">τ = R + C</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>قانون الكتاب: <bdi dir="ltr">τ = R C</bdi>.</p>
+</div>
+<div class="step" data-step="2" data-answer="A" hidden>
+  <p class="step-title">الخطوة 2: اختر التعويض الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">τ = 10×10<sup>3</sup> × 33×10<sup>−6</sup></bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">τ = 10×10<sup>3</sup> / 33×10<sup>−6</sup></bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">τ = 10 × 33</bdi> دون تحويل الوحدات</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">τ = 10 + 33</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>حوّل <bdi dir="ltr">R = 10 kΩ = 10×10<sup>3</sup> Ω</bdi> و <bdi dir="ltr">C = 33×10<sup>−6</sup> F</bdi> ثم <bdi dir="ltr">τ = R C</bdi>.</p>
+</div>
+<div class="step" data-step="3" data-answer="A" hidden>
+  <p class="step-title">الخطوة 3: اختر الإجابة النهائية مع وحدتها</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">τ = 0.33 s</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">τ = 3.3 s</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">τ = 0.033 s</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">τ = 10 s</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden><bdi dir="ltr">τ = 330×10<sup>−3</sup> = 0.33 s</bdi>.</p>
+</div>
 </div>
 <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
