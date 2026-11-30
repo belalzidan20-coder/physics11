@@ -205,6 +205,24 @@
   .choice.wrong .let { background: var(--bad); color: #fff; }
   .choice:disabled { cursor: default; }
 
+  .step {
+    margin: 10px 0 14px;
+    padding: 10px 12px 4px;
+    border: 1px solid #d7e0e8;
+    border-radius: 14px;
+    background: #f8fbfb;
+  }
+  .step[hidden] { display: none !important; }
+  .step-title { font-weight: 800; color: var(--navy); margin: 0 0 8px; font-size: 15px; }
+  .step-fb { margin: 4px 0 10px; font-size: 14.5px; line-height: 1.65; color: var(--teal-d); }
+  .choice span:not(.let) { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+  .choice bdi { white-space: normal; }
+  .step.is-wrong .step-fb { color: #8a3a32; }
+  @media print {
+    .step[hidden] { display: block !important; }
+    .step-fb { display: block !important; }
+  }
+
   .toggle {
     appearance: none; border: 1.5px dashed var(--teal);
     background: var(--teal-s); color: var(--teal-d);
@@ -638,8 +656,9 @@
   </div>
 </article>
 
-<article class="qcard" id="q12" data-n="12" data-answer="D">
-  <div class="qhead"><div class="qnum">12</div><div class="qtext">ما مقدار فرق الجهد <bdi dir='ltr'>V<sub>1</sub></bdi>؟<span class="tag">اختيار من متعدد</span></div></div>
+<article class="qcard qcard-steps" id="q12" data-n="12">
+<div class="qhead"><div class="qnum">12</div><div class="qtext">ما مقدار فرق الجهد <bdi dir='ltr'>V<sub>1</sub></bdi>؟<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
+
 
 <figure class="fig"><img src="data:image/jpeg;base64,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" alt="دائرة مجزئ جهد: بطارية 9 فولت ومقاومتان 100 أوم على التوالي، وفولتمتران V1 و V2 على طرفي كل مقاومة"></figure>
 <div class="choices grid2">
@@ -648,7 +667,37 @@
 <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir='ltr'>6 V</bdi></span></button>
 <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir='ltr'>4.5 V</bdi></span></button>
 </div>
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+  <div class="step" data-step="1" data-answer="A">
+  <p class="step-title">الخطوة 1: اختر القانون الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> × R<sub>1</sub> / (R<sub>1</sub> + R<sub>2</sub>)</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> × R<sub>2</sub> / R<sub>1</sub></bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> × (R<sub>1</sub> + R<sub>2</sub>) / R<sub>1</sub></bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> / (R<sub>1</sub> + R<sub>2</sub>)</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>قانون مجزئ الجهد في الكتاب: <bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> R<sub>1</sub> / (R<sub>1</sub> + R<sub>2</sub>)</bdi>.</p>
+</div>
+<div class="step" data-step="2" data-answer="C" hidden>
+  <p class="step-title">الخطوة 2: اختر التعويض الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">V<sub>1</sub> = 9 × 100 / 100 = 9 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">V<sub>1</sub> = 9 × 200 / 100 = 18 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">V<sub>1</sub> = 9 × 100 / (100 + 100) = 9 × 100 / 200</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">V<sub>1</sub> = 9 / (100 + 100) = 0.045</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>المقاومتان متساويتان <bdi dir="ltr">100 Ω</bdi><br> على التوالي مع <bdi dir="ltr">V<sub>o</sub> = 9 V</bdi><br>فالتعويض: <bdi dir="ltr">9 × 100 / 200</bdi>.</p>
+</div>
+<div class="step" data-step="3" data-answer="D" hidden>
+  <p class="step-title">الخطوة 3: اختر الإجابة النهائية مع وحدتها</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">3 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">9 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">6 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">4.5 V</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden><bdi dir="ltr">V<sub>1</sub> = 900 / 200 = 4.5 V</bdi><br> وكذلك <bdi dir="ltr">V<sub>2</sub> = 4.5 V</bdi>.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans"><span class="badge">D</span> <bdi dir='ltr'>4.5 V</bdi></p>
     
@@ -767,8 +816,9 @@
   </div>
 </article>
 
-<article class="qcard" id="q18" data-n="18" data-answer="A">
-  <div class="qhead"><div class="qnum">18</div><div class="qtext">ما مقدار فرق الجهد في <bdi dir='ltr'>V<sub>1</sub></bdi> ؟<span class="tag">اختيار من متعدد</span></div></div>
+<article class="qcard qcard-steps" id="q18" data-n="18">
+<div class="qhead"><div class="qnum">18</div><div class="qtext">ما مقدار فرق الجهد في <bdi dir='ltr'>V<sub>1</sub></bdi> ؟<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
+
 
 <figure class="fig"><img src="data:image/jpeg;base64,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" alt="دائرة 5 فولت: مقاومة 1 كيلو أوم في الأعلى وعليها V1، وأسفلها مقاومتان 5 كيلو أوم على التوازي وعليهما V2"></figure>
 <div class="choices grid2">
@@ -777,7 +827,37 @@
 <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir='ltr'>3.57 V</bdi></span></button>
 <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir='ltr'>4.57 V</bdi></span></button>
 </div>
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+  <div class="step" data-step="1" data-answer="B">
+  <p class="step-title">الخطوة 1: اختر القانون الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> × R<sub>p</sub> / R<sub>1</sub></bdi> فقط، دون حساب التوازي</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>أولًا <bdi dir="ltr">R<sub>p</sub> = R<sub>a</sub> R<sub>b</sub> / (R<sub>a</sub> + R<sub>b</sub>)</bdi><br> ثم <bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> × R<sub>1</sub> / (R<sub>1</sub> + R<sub>p</sub>)</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> × (R<sub>1</sub> + R<sub>p</sub>) / R<sub>1</sub></bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">R<sub>p</sub> = R<sub>a</sub> + R<sub>b</sub></bdi><br> ثم <bdi dir="ltr">V<sub>1</sub> = I × R<sub>p</sub></bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>المقاومتان المتساويتان على التوازي تُختصران إلى <bdi dir="ltr">R<sub>p</sub></bdi><br> ثم يُطبَّق قانون مجزئ الجهد على <bdi dir="ltr">R<sub>1</sub></bdi><br> مع <bdi dir="ltr">R<sub>p</sub></bdi>.</p>
+</div>
+<div class="step" data-step="2" data-answer="A" hidden>
+  <p class="step-title">الخطوة 2: اختر التعويض الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">R<sub>p</sub> = 5 × 5 / (5 + 5) = 2.5 kΩ</bdi><br>والكلي <bdi dir="ltr">3.5 kΩ</bdi> ، و <bdi dir="ltr">V<sub>1</sub> = 5 × 1 / 3.5</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">R<sub>p</sub> = 5 + 5 = 10 kΩ ، V<sub>1</sub> = 5 × 10 / 11</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">R<sub>p</sub> = 2.5 kΩ ، V<sub>1</sub> = 5 × 2.5 / 3.5</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">V<sub>1</sub> = 5 × 1 / 5 = 1 V</bdi> دون حساب التوازي</span></button>
+  </div>
+  <p class="step-fb" hidden><bdi dir="ltr">R<sub>p</sub> = 2.5 kΩ</bdi> و <bdi dir="ltr">R<sub>1</sub> + R<sub>p</sub> = 3.5 kΩ</bdi> و <bdi dir="ltr">V<sub>1</sub> = 5 × 1 / 3.5</bdi><br>. وأما <bdi dir="ltr">5 × 2.5 / 3.5</bdi><br> فهو <bdi dir="ltr">V<sub>2</sub></bdi>.</p>
+</div>
+<div class="step" data-step="3" data-answer="A" hidden>
+  <p class="step-title">الخطوة 3: اختر الإجابة النهائية مع وحدتها</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">1.43 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">2.43 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">3.57 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">4.57 V</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden><bdi dir="ltr">V<sub>1</sub> = 5 / 3.5 ≈ 1.43 V</bdi><br>. والقيمة <bdi dir="ltr">3.57 V</bdi><br> هي <bdi dir="ltr">V<sub>2</sub></bdi>.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans"><span class="badge">A</span> <bdi dir='ltr'>1.43 V</bdi></p>
     
@@ -838,11 +918,43 @@
     <p class="ref">الكتاب ص103–104 (مجزئ الجهد مع المقاومة الحرارية)</p>
   </div>
 </article>
-<h2 id="written" style="color:var(--navy);margin:28px 0 8px;font-size:1.2rem">الأسئلة المقالية</h2>
-<article class="qcard" id="q21" data-n="21">
-  <div class="qhead"><div class="qnum">21</div><div class="qtext">مكثفاً سعته <bdi dir='ltr'>(C = 33 μF)</bdi> متصلاً على التوالي بمقاومة <bdi dir='ltr'>(R = 10 kΩ)</bdi> ومصدر فرق جهده <bdi dir='ltr'>(V<sub>o</sub> = 6 V)</bdi>. احسب ما يلي: <bdi dir='ltr'>1</bdi>- الشحنة الكهربائية &nbsp; <bdi dir='ltr'>2</bdi>- الطاقة المختزنة &nbsp; <bdi dir='ltr'>3</bdi>- الثابت الزمني<span class="tag">مقالي</span></div></div>
+<h2 id="written" style="color:var(--navy);margin:28px 0 8px;font-size:1.2rem">الأسئلة المقالية — اختيار من متعدد على خطوات</h2>
+<p class="sub" style="margin:0 0 14px;color:#5B6B7A;font-size:14.5px;line-height:1.75">لكل سؤال حلّ على ثلاث خطوات: القانون (برموز الكتاب) ثم التعويض ثم الإجابة النهائية، أو الفكرة ثم التعليل ثم الاستنتاج. أجب عن كل خطوة لتظهر التي تليها.</p>
+<article class="qcard qcard-steps" id="q21" data-n="21">
+<div class="qhead"><div class="qnum">21</div><div class="qtext">مكثفاً سعته <bdi dir='ltr'>(C = 33 μF)</bdi> متصلاً على التوالي بمقاومة <bdi dir='ltr'>(R = 10 kΩ)</bdi> ومصدر فرق جهده <bdi dir='ltr'>(V<sub>o</sub> = 6 V)</bdi>. احسب ما يلي: <bdi dir='ltr'>1</bdi>- الشحنة الكهربائية &nbsp; <bdi dir='ltr'>2</bdi>- الطاقة المختزنة &nbsp; <bdi dir='ltr'>3</bdi>- الثابت الزمني<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
 
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+
+  <div class="step" data-step="1" data-answer="B">
+  <p class="step-title">الخطوة 1: اختر القوانين الصحيحة (برموز الكتاب)</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">Q = C / V<sub>o</sub> ، E = Q V ، τ = R / C</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">Q = C V<sub>o</sub> ، E = ½ Q V ، τ = R C</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">Q = V<sub>o</sub> / C ، E = Q<sup>2</sup> C ، τ = C / R</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">Q = C + V<sub>o</sub> ، E = C V<sub>o</sub> ، τ = R + C</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>من الكتاب: <bdi dir="ltr">Q = C V ، E = ½ Q V ، τ = R C</bdi>.</p>
+</div>
+<div class="step" data-step="2" data-answer="A" hidden>
+  <p class="step-title">الخطوة 2: اختر التعويض الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> × 6 ، E = ½ × 33×10<sup>−6</sup> × 6<sup>2</sup> ، τ = 10×10<sup>3</sup> × 33×10<sup>−6</sup></bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> / 6 ، E = 33×10<sup>−6</sup> × 6 ، τ = 10×10<sup>3</sup> / 33×10<sup>−6</sup></bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">Q = 33 × 6 ، E = ½ × 33 × 6 ، τ = 10 × 33</bdi> دون تحويل الوحدات</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> + 6 ، E = ½ × 6<sup>2</sup> ، τ = 10 + 33</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>حوّل <bdi dir="ltr">C = 33 μF = 33×10<sup>−6</sup> F ، R = 10 kΩ = 10×10<sup>3</sup> Ω</bdi> ثم عوّض في القوانين الثلاثة.</p>
+</div>
+<div class="step" data-step="3" data-answer="A" hidden>
+  <p class="step-title">الخطوة 3: اختر الإجابة النهائية مع وحداتها</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">Q = 1.98×10<sup>−4</sup> C ، E = 5.94×10<sup>−4</sup> J ، τ = 0.33 s</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">Q = 1.98×10<sup>−3</sup> C ، E = 5.94×10<sup>−3</sup> J ، τ = 3.3 s</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">Q = 198×10<sup>−6</sup> C ، E = 0.50 J ، τ = 0.033 s</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">Q = 33×10<sup>−6</sup> C ، E = 6 J ، τ = 10 s</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden><bdi dir="ltr">Q = 1.98×10<sup>−4</sup> C ، E = 5.94×10<sup>−4</sup> J ، τ = 0.33 s</bdi>.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans">الحل خطوة بخطوة</p>
     
@@ -865,10 +977,41 @@
   </div>
 </article>
 
-<article class="qcard" id="q22" data-n="22">
-  <div class="qhead"><div class="qnum">22</div><div class="qtext">اذكر وجه التشابه والاختلاف بين مقياس الجهد الانزلاقي ومجزئ الجهد.<span class="tag">مقالي</span></div></div>
+<article class="qcard qcard-steps" id="q22" data-n="22">
+<div class="qhead"><div class="qnum">22</div><div class="qtext">اذكر وجه التشابه والاختلاف بين مقياس الجهد الانزلاقي ومجزئ الجهد.<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
 
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+
+  <div class="step" data-step="1" data-answer="C">
+  <p class="step-title">الخطوة 1: ما وجه الشبه بينهما؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>لا يوجد أي شبه بينهما</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>كلاهما يعطي جهد خرج لا يمكن تغييره أبدًا</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>كلاهما يقسم جهد المصدر (مجزئ جهد)</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>كلاهما ملف ذو ثلاث وصلات</span></button>
+  </div>
+  <p class="step-fb" hidden>مقياس الجهد الانزلاقي ومجزئ الجهد كلاهما يقسم جهد المصدر.</p>
+</div>
+<div class="step" data-step="2" data-answer="A" hidden>
+  <p class="step-title">الخطوة 2: ما وجه الاختلاف؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>مقياس الجهد الانزلاقي مجزئ جهد قابل للتعديل، له ثلاثة أطراف ومقبض منزلق أو دوّار</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>مجزئ الجهد له ثلاثة أطراف ومقبض، أما مقياس الجهد فمقاومتان ثابتتان فقط</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>مقياس الجهد الانزلاقي لا يقسم الجهد، ومجزئ الجهد يقسمه</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>الفرق الوحيد أن أحدهما يعمل بالتيار المتردد فقط</span></button>
+  </div>
+  <p class="step-fb" hidden>الكتاب: مقياس الجهد الانزلاقي هو مجزئ جهد قابل للتعديل، يتألف من ثلاثة أطراف ومقبض.</p>
+</div>
+<div class="step" data-step="3" data-answer="A" hidden>
+  <p class="step-title">الخطوة 3: ما الاستنتاج الصحيح؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>كلاهما يقسم جهد المصدر، ومقياس الجهد الانزلاقي مجزئ جهد قابل للتعديل بثلاثة أطراف ومقبض</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>لا يوجد أي شبه بينهما</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>مجزئ الجهد له ثلاثة أطراف ومقبض، أما مقياس الجهد فمقاومتان ثابتتان فقط</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>كلاهما يعطي جهد خرج لا يمكن تغييره</span></button>
+  </div>
+  <p class="step-fb" hidden>الاستنتاج: الشبه هو تقسيم الجهد، والاختلاف أن مقياس الجهد الانزلاقي قابل للتعديل بثلاثة أطراف ومقبض.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans">التشابه والاختلاف</p>
     
@@ -890,11 +1033,42 @@
   </div>
 </article>
 
-<article class="qcard" id="q23" data-n="23">
-  <div class="qhead"><div class="qnum">23</div><div class="qtext">احسب السعة الكافئة للدائرة الكهربائية التالية خمسة مكثفات موصولة معاً، حيث: <bdi dir='ltr'>(C<sub>1</sub> = 3 μF)</bdi>، و <bdi dir='ltr'>(C<sub>2</sub> = C<sub>3</sub> = 4 μF)</bdi>، و <bdi dir='ltr'>(C<sub>4</sub> = C<sub>5</sub> = 1 μF)</bdi>.<span class="tag">مقالي</span></div></div>
+<article class="qcard qcard-steps" id="q23" data-n="23">
+<div class="qhead"><div class="qnum">23</div><div class="qtext">احسب السعة الكافئة للدائرة الكهربائية التالية خمسة مكثفات موصولة معاً، حيث: <bdi dir='ltr'>(C<sub>1</sub> = 3 μF)</bdi>، و <bdi dir='ltr'>(C<sub>2</sub> = C<sub>3</sub> = 4 μF)</bdi>، و <bdi dir='ltr'>(C<sub>4</sub> = C<sub>5</sub> = 1 μF)</bdi>.<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
+
 
 <figure class="fig"><img src="data:image/jpeg;base64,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" alt="دائرة: C1 على التوالي مع مجموعة C2 و C3 على التوازي، وعلى التوالي مع مجموعة C4 و C5 على التوازي"></figure>
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+  <div class="step" data-step="1" data-answer="A">
+  <p class="step-title">الخطوة 1: اختر قانوني السعة المكافئة (برموز الكتاب)</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>على التوازي: <bdi dir="ltr">C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub></bdi><br>وعلى التوالي: <bdi dir="ltr">1/C<sub>eq</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub></bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>على التوازي: <bdi dir="ltr">1/C<sub>eq</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub></bdi><br>وعلى التوالي: <bdi dir="ltr">C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub></bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">C<sub>eq</sub> = C<sub>1</sub> × C<sub>2</sub></bdi> في الحالتين</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">C<sub>eq</sub> = (C<sub>1</sub> + C<sub>2</sub>) / 2</bdi> في الحالتين</span></button>
+  </div>
+  <p class="step-fb" hidden>الكتاب: على التوازي <bdi dir="ltr">C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub></bdi><br> وعلى التوالي <bdi dir="ltr">1/C<sub>eq</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub></bdi>.</p>
+</div>
+<div class="step" data-step="2" data-answer="B" hidden>
+  <p class="step-title">الخطوة 2: اختر التعويض الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">C<sub>23</sub> = 4 + 4 = 8 μF</bdi> و <bdi dir="ltr">C<sub>45</sub> = 1 + 1 = 2 μF</bdi><br> ثم <bdi dir="ltr">C<sub>eq</sub> = 3 + 8 + 2 = 13 μF</bdi><br> (جمع توالي خطأ)</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">C<sub>23</sub> = 4 + 4 = 8 μF</bdi> و <bdi dir="ltr">C<sub>45</sub> = 1 + 1 = 2 μF</bdi><br> ثم <bdi dir="ltr">1/C<sub>eq</sub> = 1/3 + 1/8 + 1/2 = 23/24</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">C<sub>23</sub> = 1/4 + 1/4 ، C<sub>eq</sub> = 3 + 4 + 4 + 1 + 1 = 13 μF</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">C<sub>eq</sub> = 3 × 8 × 2 / (3 + 8 + 2)</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden><bdi dir="ltr">C<sub>2</sub></bdi><br> مع <bdi dir="ltr">C<sub>3</sub></bdi><br> على التوازي = <bdi dir="ltr">8 μF</bdi>، و <bdi dir="ltr">C<sub>4</sub></bdi><br> مع <bdi dir="ltr">C<sub>5</sub></bdi><br> = <bdi dir="ltr">2 μF</bdi><br>ثم الثلاث مجموعات على التوالي.</p>
+</div>
+<div class="step" data-step="3" data-answer="B" hidden>
+  <p class="step-title">الخطوة 3: اختر الإجابة النهائية مع وحدتها</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">8 μF</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">24/23 μF ≈ 1.04 μF</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">13 μF</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">2 μF</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden><bdi dir="ltr">C<sub>eq</sub> = 24/23 μF ≈ 1.04 μF</bdi>.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans"><bdi dir="ltr">C<sub>eq</sub> = 24/23 μF ≈ 1.04 μF</bdi></p>
     
@@ -918,10 +1092,41 @@
   </div>
 </article>
 
-<article class="qcard" id="q24" data-n="24">
-  <div class="qhead"><div class="qnum">24</div><div class="qtext">اذكر استخداما واحدا لكل من المقاومة الضوئية والحرارية وماذا يحدث لكل منها عند ارتفاع درجة الحرارة والاضاءة.<span class="tag">مقالي</span></div></div>
+<article class="qcard qcard-steps" id="q24" data-n="24">
+<div class="qhead"><div class="qnum">24</div><div class="qtext">اذكر استخداما واحدا لكل من المقاومة الضوئية والحرارية وماذا يحدث لكل منها عند ارتفاع درجة الحرارة والاضاءة.<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
 
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+
+  <div class="step" data-step="1" data-answer="A">
+  <p class="step-title">الخطوة 1: ما الاستخدام المناسب لكل منهما؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>الضوئية في مصباح الشارع (أو الكاميرا)، والحرارية <bdi dir="ltr">NTC</bdi> في مراقبة حرارة السيارة (الزيت أو المبرّد)</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>الضوئية في الميكروويف فقط، والحرارية في مصباح الشارع</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>كلاهما يُستخدم فقط في دائرة الشحن والتفريغ</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>لا يُستخدمان في أي دائرة عملية</span></button>
+  </div>
+  <p class="step-fb" hidden>المقاومة الضوئية تُستخدم في مصباح الشارع، والحرارية <bdi dir="ltr">NTC</bdi> في مراقبة حرارة السيارة.</p>
+</div>
+<div class="step" data-step="2" data-answer="C" hidden>
+  <p class="step-title">الخطوة 2: ماذا يحدث لمقاومة كل منهما عند ارتفاع الإضاءة أو الحرارة؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>تزداد مقاومتهما دائمًا بزيادة الإضاءة والحرارة</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>لا تتأثر أي منهما بالحرارة أو الإضاءة</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>تقل مقاومة الضوئية بزيادة الإضاءة، وتقل مقاومة <bdi dir="ltr">NTC</bdi> بارتفاع الحرارة</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>تقل الضوئية بزيادة الإضاءة، وتزداد <bdi dir="ltr">NTC</bdi> بارتفاع الحرارة دائمًا</span></button>
+  </div>
+  <p class="step-fb" hidden>مقاومة الضوئية تقل بزيادة الإضاءة، ومقاومة <bdi dir="ltr">NTC</bdi> تقل بارتفاع الحرارة.</p>
+</div>
+<div class="step" data-step="3" data-answer="A" hidden>
+  <p class="step-title">الخطوة 3: ما الاستنتاج الصحيح؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>الضوئية في مصباح الشارع وتقل مقاومتها بزيادة الإضاءة، والحرارية (<bdi dir="ltr">NTC</bdi>) في مراقبة حرارة السيارة وتقل مقاومتها بارتفاع الحرارة</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>الضوئية تُستخدم في الميكروويف، والحرارية في مصباح الشارع</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>مقاومتهما تزداد دائمًا بزيادة الإضاءة والحرارة</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>لا تتأثر أي منهما بالحرارة أو الإضاءة</span></button>
+  </div>
+  <p class="step-fb" hidden>هذا يجمع الاستخدام والسلوك كما في الكتاب.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans">الاستخدام والتغير</p>
     
@@ -948,10 +1153,41 @@
   </div>
 </article>
 
-<article class="qcard" id="q25" data-n="25">
-  <div class="qhead"><div class="qnum">25</div><div class="qtext">اذا كان الثابت الزمني للدائرة <bdi dir='ltr'>(t = 2 s)</bdi> فما النسبة المئوية لشحنة المكثف من قيمتها القصوى بعد مرور الثابت الزمني وما مقدار الزمن اللازم ليكتمل الشحن ؟<span class="tag">مقالي</span></div></div>
+<article class="qcard qcard-steps" id="q25" data-n="25">
+<div class="qhead"><div class="qnum">25</div><div class="qtext">اذا كان الثابت الزمني للدائرة <bdi dir='ltr'>(t = 2 s)</bdi> فما النسبة المئوية لشحنة المكثف من قيمتها القصوى بعد مرور الثابت الزمني وما مقدار الزمن اللازم ليكتمل الشحن ؟<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
 
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+
+  <div class="step" data-step="1" data-answer="A">
+  <p class="step-title">الخطوة 1: ماذا يحدث لشحنة المكثف بعد مرور ثابت زمني واحد من بدء الشحن؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>تصل إلى <bdi dir="ltr">63%</bdi><br> (أو <bdi dir="ltr">63.2%</bdi><br>) من قيمتها القصوى</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>تصل إلى <bdi dir="ltr">37%</bdi><br> (أو <bdi dir="ltr">36.8%</bdi><br>) من قيمتها القصوى</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>تكتمل إلى <bdi dir="ltr">100%</bdi><br> فور مرور <bdi dir="ltr">τ</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>تصل إلى <bdi dir="ltr">50%</bdi> من قيمتها القصوى</span></button>
+  </div>
+  <p class="step-fb" hidden>الكتاب: بعد <bdi dir="ltr">1τ</bdi><br> من بدء الشحن تصل الشحنة إلى <bdi dir="ltr">63%</bdi><br> (<bdi dir="ltr">63.2%</bdi><br>). وأما <bdi dir="ltr">37%</bdi><br> فهي صفة التفريغ.</p>
+</div>
+<div class="step" data-step="2" data-answer="B" hidden>
+  <p class="step-title">الخطوة 2: ما الزمن التقريبي اللازم ليكتمل الشحن؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">τ</bdi> فقط</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">5τ</bdi><br> (نحو <bdi dir="ltr">99.3%</bdi><br>)</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">2τ</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">10τ</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>الكتاب: يستغرق شحن المكثف بالكامل ما يقارب <bdi dir="ltr">5τ</bdi>.</p>
+</div>
+<div class="step" data-step="3" data-answer="B" hidden>
+  <p class="step-title">الخطوة 3: إذا كان <bdi dir="ltr">τ = 2 s</bdi> فما الإجابة النهائية مع وحدتها؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">37% ، 2 s</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">63% ، 10 s</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">100% ، 2 s</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">50% ، 5 s</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>بعد <bdi dir="ltr">τ</bdi>: <bdi dir="ltr">63%</bdi><br>واكتمال الشحن: <bdi dir="ltr">5τ = 5 × 2 = 10 s</bdi>.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <div class="sol-ans">
       <div>النسبة بعد مرور الثابت الزمني</div>
@@ -972,10 +1208,41 @@
   </div>
 </article>
 
-<article class="qcard" id="q26" data-n="26">
-  <div class="qhead"><div class="qnum">26</div><div class="qtext">قارن بين شبه الموصل من النوع <bdi dir='ltr'>(n)</bdi> وشبه الموصل من النوع <bdi dir='ltr'>(p)</bdi> من حيث حاملات الشحنة الأغلبية ثم اذكر ماذا يحدث عند وصلهم وعند أي مقدار يمثل حاجز جهد.<span class="tag">مقالي</span></div></div>
+<article class="qcard qcard-steps" id="q26" data-n="26">
+<div class="qhead"><div class="qnum">26</div><div class="qtext">قارن بين شبه الموصل من النوع <bdi dir='ltr'>(n)</bdi> وشبه الموصل من النوع <bdi dir='ltr'>(p)</bdi> من حيث حاملات الشحنة الأغلبية ثم اذكر ماذا يحدث عند وصلهم وعند أي مقدار يمثل حاجز جهد.<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
 
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+
+  <div class="step" data-step="1" data-answer="A">
+  <p class="step-title">الخطوة 1: ما حاملات الشحنة الأغلبية في كل نوع؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>النوع <bdi dir="ltr">n</bdi><br>: إلكترونات، والنوع <bdi dir="ltr">p</bdi><br>: فجوات</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>النوع <bdi dir="ltr">n</bdi><br>: فجوات، والنوع <bdi dir="ltr">p</bdi><br>: إلكترونات</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>كلاهما إلكترونات فقط</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>كلاهما فجوات فقط</span></button>
+  </div>
+  <p class="step-fb" hidden>حاملات الأغلبية: إلكترونات في النوع <bdi dir="ltr">n</bdi><br> وفجوات في النوع <bdi dir="ltr">p</bdi>.</p>
+</div>
+<div class="step" data-step="2" data-answer="C" hidden>
+  <p class="step-title">الخطوة 2: ماذا يحدث عند وصلهما؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>لا يحدث شيء، ويبقى التيار حرًّا بلا حاجز</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>يتكوّن ملف مغناطيسي فقط</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>تتكون وصلة <bdi dir="ltr">p-n</bdi> ومنطقة نضوب</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>يختفي أحد النوعين تمامًا</span></button>
+  </div>
+  <p class="step-fb" hidden>عند الوصل تتكون وصلة <bdi dir="ltr">p-n</bdi> ومنطقة نضوب.</p>
+</div>
+<div class="step" data-step="3" data-answer="A" hidden>
+  <p class="step-title">الخطوة 3: ما مقدار حاجز الجهد؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">0.6 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">6 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">0.06 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">12 V</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>الكتاب: حاجز الجهد <bdi dir="ltr">0.6 V</bdi>.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans">الإلكترونات / الفجوات ، ومنطقة نضوب وحاجز جهد 0.6 V</p>
     
@@ -994,11 +1261,42 @@
   </div>
 </article>
 
-<article class="qcard" id="q27" data-n="27">
-  <div class="qhead"><div class="qnum">27</div><div class="qtext">اشرح كيف يتم الحصول على قراءة عالية للفولتميتر. اقترح طريقة لجعل الدائرة تعمل في الظلام؟<span class="tag">مقالي</span></div></div>
+<article class="qcard qcard-steps" id="q27" data-n="27">
+<div class="qhead"><div class="qnum">27</div><div class="qtext">اشرح كيف يتم الحصول على قراءة عالية للفولتميتر. اقترح طريقة لجعل الدائرة تعمل في الظلام؟<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
+
 
 <figure class="fig"><img src="data:image/jpeg;base64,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" alt="دائرة 12 فولت: مقاومة 3 كيلو أوم في الأعلى والفولتميتر على طرفيها، ومقاومة ضوئية في الأسفل"></figure>
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+  <div class="step" data-step="1" data-answer="B">
+  <p class="step-title">الخطوة 1: أين الفولتميتر، ومتى ترتفع قراءته؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>الفولتميتر على المقاومة الضوئية، وترتفع القراءة في الظلام فقط</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>الفولتميتر على المقاومة <bdi dir="ltr">3 kΩ</bdi>، وترتفع القراءة عند إضاءة قوية</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>الفولتميتر على المصدر مباشرة، ولا تتأثر القراءة بالضوء</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>ترتفع القراءة فقط عند قطع الدائرة</span></button>
+  </div>
+  <p class="step-fb" hidden>من الشكل: الفولتميتر على <bdi dir="ltr">3 kΩ</bdi><br> في الأعلى، و<bdi dir="ltr">LDR</bdi><br> في الأسفل. القراءة ترتفع عند إضاءة قوية.</p>
+</div>
+<div class="step" data-step="2" data-answer="A" hidden>
+  <p class="step-title">الخطوة 2: ما التعليل الصحيح لارتفاع القراءة؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>تقل مقاومة <bdi dir="ltr">LDR</bdi><br> فيزداد الجهد على <bdi dir="ltr">3 kΩ</bdi><br> بحسب مجزئ الجهد</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>تزداد مقاومة <bdi dir="ltr">LDR</bdi><br> فيزداد الجهد على <bdi dir="ltr">3 kΩ</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>تنقطع الدائرة فتظهر قراءة المصدر كاملة على <bdi dir="ltr">LDR</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>الفولتميتر يقيس التيار لا الجهد، فيرتفع مع الظلام</span></button>
+  </div>
+  <p class="step-fb" hidden>عند الإضاءة القوية تقل <bdi dir="ltr">R<sub>LDR</sub></bdi><br> فيزداد نصيب <bdi dir="ltr">3 kΩ</bdi><br> من جهد المصدر.</p>
+</div>
+<div class="step" data-step="3" data-answer="A" hidden>
+  <p class="step-title">الخطوة 3: كيف نجعل الدائرة تعمل في الظلام؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>نبدّل موضعي المقاومة الثابتة والمقاومة الضوئية</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>نزيل الفولتميتر من الدائرة</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>نستبدل المقاومة الضوئية بمقاومة حرارية فقط</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>لا يمكن جعلها تعمل في الظلام</span></button>
+  </div>
+  <p class="step-fb" hidden>للتفعيل في الظلام نبدّل الموضعين، فتصبح القراءة عالية عندما تزداد مقاومة <bdi dir="ltr">LDR</bdi>.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans">قراءة عالية عند الإضاءة القوية، وللعمل في الظلام نبدّل الموضعين</p>
     
@@ -1011,10 +1309,41 @@
   </div>
 </article>
 
-<article class="qcard" id="q28" data-n="28">
-  <div class="qhead"><div class="qnum">28</div><div class="qtext">اذكر تعريف الدايود ثم قارن بين المقوم النصف موجي والقنطرة من حيث عدد الدايودات.<span class="tag">مقالي</span></div></div>
+<article class="qcard qcard-steps" id="q28" data-n="28">
+<div class="qhead"><div class="qnum">28</div><div class="qtext">اذكر تعريف الدايود ثم قارن بين المقوم النصف موجي والقنطرة من حيث عدد الدايودات.<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
 
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+
+  <div class="step" data-step="1" data-answer="A">
+  <p class="step-title">الخطوة 1: ما تعريف الدايود؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>أداة تُصنع من مادة شبه موصلة وتمتلك وصلة <bdi dir="ltr">p-n</bdi> وحيدة</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>أداة موصلة بثلاث وصلات <bdi dir="ltr">p-n</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>نوع من الترانزستور</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>مقاومة متغيرة ذات مقبض</span></button>
+  </div>
+  <p class="step-fb" hidden>الدايود أداة من مادة شبه موصلة بوصلة <bdi dir="ltr">p-n</bdi> وحيدة.</p>
+</div>
+<div class="step" data-step="2" data-answer="B" hidden>
+  <p class="step-title">الخطوة 2: كم دايودًا في المقوّم النصف موجي؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>أربعة دايودات</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>دايود واحد</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>ديودان</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>ثلاثة دايودات</span></button>
+  </div>
+  <p class="step-fb" hidden>المقوّم النصف موجي يستخدم دايودًا واحدًا.</p>
+</div>
+<div class="step" data-step="3" data-answer="C" hidden>
+  <p class="step-title">الخطوة 3: كم دايودًا في مقوّم القنطرة؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>دايود واحد</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>ديودان</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>أربعة دايودات</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>ثلاثة دايودات</span></button>
+  </div>
+  <p class="step-fb" hidden>مقوّم القنطرة يستخدم أربعة دايودات.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans">تعريف الدايود والمقارنة</p>
     
@@ -1033,8 +1362,9 @@
   </div>
 </article>
 
-<article class="qcard" id="q29" data-n="29">
-  <div class="qhead"><div class="qnum">29</div><div class="qtext">اكتب معنى الرموز التالية:<span class="tag">مقالي</span></div></div>
+<article class="qcard qcard-steps" id="q29" data-n="29">
+<div class="qhead"><div class="qnum">29</div><div class="qtext">اكتب معنى الرموز التالية:<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
+
 
 
   <div class="syms">
@@ -1045,7 +1375,37 @@
     <div class="sym"><img src="data:image/png;base64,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" alt="رمز المقاومة الحرارية"><div class="lab"><bdi dir="ltr">5</bdi></div></div>
   </div>
 
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+  <div class="step" data-step="1" data-answer="A">
+  <p class="step-title">الخطوة 1: ما معنى الرمزين 1 و 2 (من اليمين)؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>1 مكثّف ، 2 مقاومة ثابتة</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>1 مقاومة حرارية ، 2 مقاومة ضوئية</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>1 دايود ، 2 ترانزستور</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>1 مقاومة ضوئية ، 2 مكثّف</span></button>
+  </div>
+  <p class="step-fb" hidden>من اليمين: 1 مكثّف و 2 مقاومة ثابتة.</p>
+</div>
+<div class="step" data-step="2" data-answer="C" hidden>
+  <p class="step-title">الخطوة 2: ما معنى الرمز 3؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>ملف</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>بطارية</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>مقياس الجهد الانزلاقي</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>ترانزستور</span></button>
+  </div>
+  <p class="step-fb" hidden>الرمز 3 هو مقياس الجهد الانزلاقي.</p>
+</div>
+<div class="step" data-step="3" data-answer="B" hidden>
+  <p class="step-title">الخطوة 3: ما معنى الرمزين 4 و 5؟</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span>4 دايود ، 5 ترانزستور</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span>4 مقاومة ضوئية ، 5 مقاومة حرارية</span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span>4 مقاومة حرارية ، 5 منبع تيار</span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span>4 مكثّف ، 5 مقاومة ثابتة</span></button>
+  </div>
+  <p class="step-fb" hidden>4 مقاومة ضوئية (<bdi dir="ltr">LDR</bdi>) و 5 مقاومة حرارية (ثرمستور).</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans">معاني الرموز</p>
     
@@ -1062,10 +1422,41 @@
   </div>
 </article>
 
-<article class="qcard" id="q30" data-n="30">
-  <div class="qhead"><div class="qnum">30</div><div class="qtext">احسب فرق الجهد لكل مقاومة في دائرة مجزئ الجهد التي تحتوي على : <bdi dir='ltr'>(V<sub>o</sub> = 9 V)</bdi>، و <bdi dir='ltr'>(R<sub>1</sub> = 0.3 kΩ)</bdi>، و<bdi dir='ltr'>(R<sub>2</sub> = 0.6 kΩ)</bdi>. احسب فرق الجهد للمقاومة 2 بطريقتين.<span class="tag">مقالي</span></div></div>
+<article class="qcard qcard-steps" id="q30" data-n="30">
+<div class="qhead"><div class="qnum">30</div><div class="qtext">احسب فرق الجهد لكل مقاومة في دائرة مجزئ الجهد التي تحتوي على : <bdi dir='ltr'>(V<sub>o</sub> = 9 V)</bdi>، و <bdi dir='ltr'>(R<sub>1</sub> = 0.3 kΩ)</bdi>، و<bdi dir='ltr'>(R<sub>2</sub> = 0.6 kΩ)</bdi>. احسب فرق الجهد للمقاومة 2 بطريقتين.<span class="tag">اختيار من متعدد — 3 خطوات</span></div></div>
 
-  <button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
+
+  <div class="step" data-step="1" data-answer="A">
+  <p class="step-title">الخطوة 1: اختر القانون الصحيح (مع حساب <bdi dir="ltr">V<sub>2</sub></bdi> بطريقتين)</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> R<sub>1</sub> / (R<sub>1</sub> + R<sub>2</sub>)</bdi> و <bdi dir="ltr">V<sub>2</sub> = V<sub>o</sub> R<sub>2</sub> / (R<sub>1</sub> + R<sub>2</sub>)</bdi><br> وأيضًا <bdi dir="ltr">V<sub>2</sub> = V<sub>o</sub> − V<sub>1</sub></bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> R<sub>2</sub> / R<sub>1</sub> ، V<sub>2</sub> = V<sub>o</sub> + V<sub>1</sub></bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>o</sub> / R<sub>1</sub> ، V<sub>2</sub> = V<sub>o</sub> / R<sub>2</sub></bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>2</sub> = V<sub>o</sub> / 2</bdi> دائمًا حتى لو اختلفت المقاومتان</span></button>
+  </div>
+  <p class="step-fb" hidden>قانون مجزئ الجهد، والطريقة الثانية: <bdi dir="ltr">V<sub>o</sub> = V<sub>1</sub> + V<sub>2</sub></bdi> كما في مثال الكتاب.</p>
+</div>
+<div class="step" data-step="2" data-answer="B" hidden>
+  <p class="step-title">الخطوة 2: اختر التعويض الصحيح</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">V<sub>1</sub> = 9 × 0.6 / 0.9 ، V<sub>2</sub> = 9 × 0.3 / 0.9</bdi> (عكس المقاومتين)</span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">V<sub>1</sub> = 9 × 0.3 / 0.9</bdi> و <bdi dir="ltr">V<sub>2</sub> = 9 × 0.6 / 0.9</bdi><br> أو <bdi dir="ltr">V<sub>2</sub> = 9 − 3</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">V<sub>1</sub> = 9 × 0.3 / 0.6 ، V<sub>2</sub> = 9 × 0.6 / 0.3</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">V<sub>1</sub> = V<sub>2</sub> = 9 / 2 = 4.5</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden>يمكن الإبقاء على وحدة <bdi dir="ltr">kΩ</bdi><br> لأن النسبة لا تتأثر: <bdi dir="ltr">V<sub>1</sub> = 2.7 / 0.9</bdi> و <bdi dir="ltr">V<sub>2</sub> = 5.4 / 0.9</bdi><br> أو <bdi dir="ltr">9 − 3</bdi>.</p>
+</div>
+<div class="step" data-step="3" data-answer="A" hidden>
+  <p class="step-title">الخطوة 3: اختر الإجابة النهائية مع وحدتها</p>
+  <div class="choices grid2">
+    <button type="button" class="choice" data-choice="A"><span class="let">A</span><span><bdi dir="ltr">V<sub>1</sub> = 3 V ، V<sub>2</sub> = 6 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="B"><span class="let">B</span><span><bdi dir="ltr">V<sub>1</sub> = 6 V ، V<sub>2</sub> = 3 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="C"><span class="let">C</span><span><bdi dir="ltr">V<sub>1</sub> = 4.5 V ، V<sub>2</sub> = 4.5 V</bdi></span></button>
+    <button type="button" class="choice" data-choice="D"><span class="let">D</span><span><bdi dir="ltr">V<sub>1</sub> = 9 V ، V<sub>2</sub> = 0 V</bdi></span></button>
+  </div>
+  <p class="step-fb" hidden><bdi dir="ltr">V<sub>1</sub> = 3 V ، V<sub>2</sub> = 6 V</bdi> بالطريقتين.</p>
+</div>
+<button type="button" class="toggle" aria-expanded="false">إظهار الحل</button>
   <div class="solution">
     <p class="sol-ans"><bdi dir="ltr">V<sub>1</sub> = 3 V</bdi> ، <bdi dir="ltr">V<sub>2</sub> = 6 V</bdi></p>
     
@@ -1096,52 +1487,53 @@
 <script>
 (function () {
   const scoreEl = document.getElementById("score");
-  const totalMCQ = 20;
+
+  function answerBoxes() {
+    return document.querySelectorAll(".qcard[data-answer], .step[data-answer]");
+  }
+  function totalItems() { return answerBoxes().length; }
 
   function updateScore() {
-    const answered = document.querySelectorAll(".qcard[data-answer] .choice.correct, .qcard[data-answer] .choice.wrong");
-    // count unique cards that have a selected choice
-    const cards = document.querySelectorAll(".qcard[data-answer]");
     let tried = 0, ok = 0;
-    cards.forEach(function (c) {
-      if (c.querySelector(".choice.correct, .choice.wrong")) {
-        tried += 1;
-        const chosen = c.querySelector(".choice.correct, .choice.wrong");
-        if (chosen && chosen.classList.contains("correct") && chosen.dataset.choice === c.dataset.answer) {
-          ok += 1;
-        } else if (c.querySelector(".choice.correct") && !c.querySelector(".choice.wrong")) {
-          // marked after reveal-all maybe
-        }
-        // if user picked the right one it has class correct AND is their pick (we add data-picked)
-        if (c.dataset.picked === c.dataset.answer) ok += 0; // already counted
-      }
-    });
-    // recount properly
-    tried = 0; ok = 0;
-    cards.forEach(function (c) {
+    answerBoxes().forEach(function (c) {
       if (c.dataset.picked) {
         tried += 1;
         if (c.dataset.picked === c.dataset.answer) ok += 1;
       }
     });
-    scoreEl.innerHTML = "النتيجة: <bdi dir=\"ltr\">" + ok + " / " + totalMCQ + "</bdi>" + (tried ? " <span style=\"font-weight:600;color:#5B6B7A\">(" + tried + " مجاب)</span>" : "");
+    scoreEl.innerHTML = "النتيجة: <bdi dir=\"ltr\">" + ok + " / " + totalItems() + "</bdi>" + (tried ? " <span style=\"font-weight:600;color:#5B6B7A\">(" + tried + " مجاب)</span>" : "");
   }
 
-  document.querySelectorAll(".choice").forEach(function (btn) {
+  function bindChoice(btn) {
     btn.addEventListener("click", function () {
+      const step = btn.closest(".step");
       const card = btn.closest(".qcard");
-      if (!card || !card.dataset.answer || card.dataset.picked) return;
-      const ans = card.dataset.answer;
+      const box = step || card;
+      if (!box || !box.dataset.answer || box.dataset.picked) return;
+      const ans = box.dataset.answer;
       const pick = btn.dataset.choice;
-      card.dataset.picked = pick;
-      card.querySelectorAll(".choice").forEach(function (b) {
+      box.dataset.picked = pick;
+      box.querySelectorAll(".choice").forEach(function (b) {
         b.disabled = true;
         if (b.dataset.choice === ans) b.classList.add("correct");
       });
-      if (pick !== ans) btn.classList.add("wrong");
+      if (pick !== ans) {
+        btn.classList.add("wrong");
+        if (step) step.classList.add("is-wrong");
+      }
+      const fb = box.querySelector(".step-fb");
+      if (fb) fb.hidden = false;
+      if (step) {
+        const next = step.nextElementSibling;
+        if (next && next.classList.contains("step")) {
+          next.hidden = false;
+          next.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
       updateScore();
     });
-  });
+  }
+  document.querySelectorAll(".choice").forEach(bindChoice);
 
   document.querySelectorAll(".toggle").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -1158,8 +1550,12 @@
       b.setAttribute("aria-expanded", "true");
       b.textContent = "إخفاء الحل";
     });
-    // also reveal correct MCQ options
-    document.querySelectorAll(".qcard[data-answer]").forEach(function (c) {
+    document.querySelectorAll(".step").forEach(function (s) {
+      s.hidden = false;
+      const fb = s.querySelector(".step-fb");
+      if (fb) fb.hidden = false;
+    });
+    document.querySelectorAll(".qcard[data-answer], .step[data-answer]").forEach(function (c) {
       c.querySelectorAll(".choice").forEach(function (b) {
         if (b.dataset.choice === c.dataset.answer) b.classList.add("correct");
       });
@@ -1175,12 +1571,18 @@
   });
 
   document.getElementById("btnReset").addEventListener("click", function () {
-    document.querySelectorAll(".qcard").forEach(function (c) {
+    document.querySelectorAll(".qcard, .step").forEach(function (c) {
       delete c.dataset.picked;
+      c.classList.remove("is-wrong");
       c.querySelectorAll(".choice").forEach(function (b) {
         b.disabled = false;
         b.classList.remove("correct", "wrong");
       });
+      const fb = c.querySelector(":scope > .step-fb");
+      if (fb) fb.hidden = true;
+    });
+    document.querySelectorAll(".step").forEach(function (s) {
+      s.hidden = Number(s.dataset.step) > 1;
     });
     document.querySelectorAll(".solution").forEach(function (s) { s.classList.remove("open"); });
     document.querySelectorAll(".toggle").forEach(function (b) {
